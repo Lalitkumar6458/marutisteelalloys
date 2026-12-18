@@ -6,6 +6,11 @@ import Image from 'next/image'
 import{FaBalanceScale} from "react-icons/fa"
 import { RiStarFill, RiRocketFill, RiHandHeartFill,RiTestTubeFill, RiToolsFill, RiCheckDoubleFill, RiEyeFill } from 'react-icons/ri';
 import SectionHeading from '@/components/SmallComponents/SectionHeading'
+import Seo, { breadcrumbLd } from '@/components/Base/Seo'
+import CatalogGallery from '@/components/Base/CatalogGallery'
+import Certifications from '@/components/Home/Certifications'
+import CatalogueCTA from '@/components/Base/CatalogueCTA'
+import { manufacturingProcess, catalogImages, companyProfile } from '@/public/constantData'
 const quality = () => {
   const principles = [
     {
@@ -53,21 +58,30 @@ const quality = () => {
   ]
   return (
     <div>
-    <PageHeading heading="Quality" img={img} bredcurm="quality"/>
-    <div className='mt-[40px] mb-[40px] px-[5%]'>
+    <Seo
+      path="/quality"
+      title="Quality, Manufacturing Process & Third-Party Inspection"
+      description="Quality assurance at Maruti Steel Alloys – ISO 9001:2015 system, EN 10204 3.1/3.2 certificates, PMI & third-party inspection, hot & cold forming of buttweld fittings, flange forging, heat treatment and export packing."
+      image="/Images/catalog/tpi-hero.webp"
+      jsonLd={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Quality", path: "/quality" }])}
+    />
+    <PageHeading heading="Quality Assurance" img={img} bredcurm="quality"/>
+    <div className='mt-[40px] mb-[40px] container-x'>
     <div className='grid grid-cols-1 md:grid-cols-2 gap-5'>
     <div className=''>
-    <h2 className='w-full text-[2rem] border-b relative font-exo'> Quality-Maruti Steel Alloys
+    <h2 className='w-full text-[2rem] border-b relative font-exo'> Quality Policy – Maruti Steel Alloys
     <div className='w-[100px] bg-mainRed  h-[3px]'></div>
     </h2>
 
     <p className='mt-3 text-[1rem] font-poppins'>
     Renowned for their exceptional quality and lasting endurance, our offerings have garnered widespread acclaim. Our production methodology is underpinned by a rigorous quality control framework aligned with global standards. This dedication to quality serves as a significant draw for our discerning clientele, resulting in a high level of consumer endorsement. Our team of adept quality control specialists diligently oversees the entire manufacturing continuum, commencing with the sourcing of raw materials and culminating with the dispatch of the finalized products.
     </p>
-    <p className='mt-3 text-[1rem] font-poppins'>Furthermore, in accordance with the ethos of "Meeting our customers' needs and expectations, safeguarding the environment, and ensuring the well-being of our workforce," the General Director of Steel Builder has formulated a policy firmly grounded in the tenets of "Quality – Safety – Health – Environment." This policy is deeply rooted in the values of "Pride, Thoughtfulness, and Accountability."</p>
+    <p className='mt-3 text-[1rem] font-poppins'>{companyProfile.aims}</p>
+    <p className='mt-3 text-[1rem] font-poppins'>All products are supplied with EN 10204 3.1 / 3.2 material test certificates. On request, material is inspected by third-party inspection agencies (TPI) using PMI / XRF analysers before dispatch. Our management system is certified to ISO 9001:2015 (Quality), ISO 14001:2015 (Environment) and ISO 45001:2015 (Health &amp; Safety), with PED and CE compliance for pressure equipment.</p>
+    <p className='mt-3 font-Oswald text-[1.2rem] text-pink uppercase'>&ldquo;{companyProfile.motto}&rdquo;</p>
     </div>
     <div className=' overflow-hidden p-1 border rounded-md'>
-    <Image className="w-full h-full hover:scale-125 rounded-md transition-all duretion-700 easy-in-out" src={require("../public/Images/qualityhome.jpg")} alt="" heigth={600} width={700}/>
+    <Image className="w-full h-full object-cover hover:scale-110 rounded-md transition-all duration-700 ease-in-out" src={catalogImages.tpiHero} alt="Third party inspection of pipes and flanges at Maruti Steel Alloys" height={705} width={1400}/>
     </div>
     </div>
 
@@ -107,7 +121,38 @@ const quality = () => {
     </div>
     </div>
  
+
+    <section className='mt-12'>
+      <SectionHeading text="How we make it" heading={"Manufacturing Process"} />
+      <div className='grid grid-cols-1 md:grid-cols-3 gap-6 mt-8 items-center'>
+        <div className='flex justify-center'>
+          <div className='w-[240px] h-[240px] catalog-circle overflow-hidden'>
+            <Image src={manufacturingProcess.hotForming} alt="Hot forming of buttweld elbow by induction bending" width={420} height={420} className='w-full h-full object-cover scale-110'/>
+          </div>
+        </div>
+        <div className='md:col-span-2'>
+          <h3 className='text-[1.5rem] font-Roboto font-semibold text-dark-cl'>Butt-Welding Fittings</h3>
+          <p className='mt-2 font-poppins'>Various hot forming and cold forming methods are used to manufacture wrought fittings:</p>
+          <ul className='mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 font-poppins'>
+            {manufacturingProcess.buttWelding.map((m)=>(<li key={m} className='flex gap-2'><span className='text-pink font-bold'>✓</span>{m}</li>))}
+          </ul>
+        </div>
+      </div>
+      <CatalogGallery title="Manufacturing Process – Flanges & Fittings" items={manufacturingProcess.steps} variant="circle" as="h3" />
+    </section>
+    <section className='mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-center'>
+      <div>
+        <h2 className='text-[1.6rem] md:text-[2rem] font-Roboto font-semibold text-dark-cl'>Third-Party Inspection (TPI)</h2>
+        <p className='mt-2 font-poppins'>Every consignment can be inspected by an approved third-party agency of the customer&apos;s choice. Positive Material Identification (PMI) with handheld XRF analysers, dimensional checks, visual inspection and review of mill test certificates are carried out before packing and shipment.</p>
+        <ul className='mt-3 font-poppins grid gap-1'>
+          {["PMI / XRF alloy verification","Dimensional & visual inspection","Hydro / pressure test reports (where applicable)","EN 10204 3.1 / 3.2 certification","Export-worthy packing with end caps"].map((t)=>(<li key={t} className='flex gap-2'><span className='text-pink font-bold'>✓</span>{t}</li>))}
+        </ul>
+      </div>
+      <Image src={catalogImages.tpiCollage} alt="PMI testing of flanges, valves and pipes during third-party inspection" width={1000} height={1043} className='w-full max-w-[520px] h-auto mx-auto'/>
+    </section>
     </div>
+    <Certifications showBrands={false} />
+    <CatalogueCTA compact />
     </div>
   )
 }

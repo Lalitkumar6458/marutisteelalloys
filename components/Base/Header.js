@@ -1,432 +1,188 @@
-import React, { useState } from 'react';
-import Link from 'next/link'
-import { FaSearch,FaBars, FaMinus } from 'react-icons/fa'
-import {FiPlus} from "react-icons/fi"
-import {LiaAngleRightSolid} from "react-icons/lia"
-import { Button, Drawer, AutoComplete, Input } from "antd";
-import Image from 'next/image';
-import Router,{ useRouter } from 'next/router';
-import { websiteData } from '@/public/constantData';
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { useRouter } from "next/router";
+import { FiChevronDown, FiMenu, FiX, FiDownload } from "react-icons/fi";
+import { websiteData, CATALOGUE_PDF } from "@/public/constantData";
 
+export const NAV = [
+  { name: "Home", link: "/" },
+  { name: "About", link: "/about" },
+  {
+    name: "Products",
+    link: "/product",
+    submenu: [
+      { name: "Pipes", link: "/product/pipe" },
+      { name: "Tubes", link: "/product/tubes" },
+      { name: "Pipe Fittings", link: "/product/pipeFettings" },
+      { name: "Flanges", link: "/product/flanges" },
+      { name: "Dairy Fittings", link: "/product/dairyFetting" },
+      { name: "Fasteners", link: "/product/fasteners" },
+      { name: "Sheet & Plate", link: "/product/SheetAndPlate" },
+      { name: "Coils & Strips", link: "/product/CoilsAndStirps" },
+      { name: "Valves", link: "/product/valves" },
+      { name: "Gasket", link: "/product/gasket" },
+    ],
+  },
+  {
+    name: "Materials",
+    link: "/material",
+    submenu: [
+      { name: "Stainless Steel", link: "/material/StainlessSteel" },
+      { name: "Carbon Steel", link: "/material/CarbonSteel" },
+      { name: "Inconel Alloys", link: "/material/alloys/InconelAlloys" },
+      { name: "Monel Alloys", link: "/material/alloys/MonelAlloys" },
+      { name: "Hastelloy", link: "/material/alloys/Hastelloy" },
+      { name: "Duplex Alloys", link: "/material/alloys/DuplexAlloys" },
+      { name: "Super Duplex Alloys", link: "/material/alloys/SuperDuplexAlloys" },
+      { name: "Cupro Nickel Alloys", link: "/material/alloys/CuproNickelAlloys" },
+      { name: "SMO 254", link: "/material/alloys/SMO254" },
+      { name: "Alloy 20", link: "/material/alloys/Alloy20" },
+      { name: "Titanium", link: "/material/alloys/Titanium" },
+    ],
+  },
+  { name: "Fabrication", link: "/fabrication" },
+  { name: "Quality", link: "/quality" },
+  { name: "Catalogue", link: "/catalogue" },
+  { name: "Contact", link: "/contact" },
+];
 
-const searchResult = (data) =>{
- const searchData = data.map((item, idx) => {
-   return {
-     value: item.label,
-     label: (
-       <Link href={item.value}>
-         <div
-           style={{
-             display: "flex",
-             justifyContent: "space-between",
-           }}
-           key={idx}
-         >
-           <span>
-             <Link href={item.value}>{item.label}</Link>
-           </span>
-           <span>{data.length} results</span>
-         </div>
-       </Link>
-     ),
-   };
- });
- return searchData;
-}
+const isActive = (path, link) => (link === "/" ? path === "/" : path === link || path.startsWith(link + "/"));
 
-
-const Header = ({fixed}) => {
-  Router.events.on('routeChangeStart',(url)=>{
-  })
-const [openSearch, setOpenSearch] = useState(false);
+const Header = () => {
+  const router = useRouter();
+  const path = router.asPath.split(/[?#]/)[0];
   const [open, setOpen] = useState(false);
-  const[mobileheaderChildShow,setMobileHeaderChildShow]=useState({
-    Product:false,
-    Material:false,
-    Alloys:false
-  })
-  const showDrawer = () => {
-    setOpen(true);
-  };
-  const onClose = () => {
-    setOpen(false);
-  };
-  const onSearchClose=()=>{
-    setOpenSearch(false)
-  }
-  const showSearchtDrawer=()=>{
-    setOpenSearch(true);
-  }
-  const data=[
-    {
-      name:"Home",
-      link:"/"
-    },
-    {
-      name:"About",
-      link:"/about"
-    },
-    {
-      name:"Product",
-      link:"/product",
-      submenu:[
-        {
-          name:"Pipe",
-          link:"/product/pipe"
-        },
-        {
-          name:"Tubes",
-          link:"/product/tubes"
-        },
-        {
-          name:"Pipe Fittings",
-          link:"/product/pipeFettings"
-        },
-        {
-          name:"Flanges",
-          link:"/product/flanges"
-        },
-        {
-          name:"Dairy Fittings",
-          link:"/product/dairyFetting"
-              },
-        {
-          name:"Fasteners",
-          link:"/product/fasteners"
-        },
-        {
-          name:"Sheet & Plate",
-          link:"/product/SheetAndPlate"
-        },
-        {
-          name:"COILS & STIRPS",
-          link:"/product/CoilsAndStirps"
-        },
-        {
-          name:"Valves",
-          link:"/product/valves"
-        },
-        {
-          name:"Gasket",
-          link:"/product/gasket"
-        }
-      ]
-    },
-    {
-      name:"Material",
-      link:"/material",
-      submenu:[
-        {
-          name:"Alloys",
-          link:"/material/alloys",
-          submenu:[
-            {
-              name:"Inconel Alloys",
-              link:"/material/alloys/InconelAlloys",
-            },
-            {
-              name:"Monel Alloys",
-              link:"/material/alloys/MonelAlloys",
-            },
-            {
-              name:"Hastelloy",
-              link:"/material/alloys/Hastelloy",
-            },
-            {
-              name:"Duplex Alloys",
-              link:"/material/alloys/DuplexAlloys",
-            },
-            {
-              name:"Super Duplex Alloys",
-              link:"/material/alloys/SuperDuplexAlloys",
-            },
-            {
-              name:"Cupro Nickel Alloys",
-              link:"/material/alloys/CuproNickelAlloys",
-            },
-            {
-              name:"SMO 254",
-              link:"/material/alloys/SMO254",
-            },
-            {
-              name:"Alloy 20",
-              link:"/material/alloys/Alloy20",
-            },
-            {
-              name:"Titanium",
-              link:"/material/alloys/Titanium",
-            },
+  const [expanded, setExpanded] = useState(null);
 
-          ]
-        },
-        {
-          name:"Stainless Steel",
-          link:"/material/StainlessSteel"
+  useEffect(() => {
+    const close = () => { setOpen(false); setExpanded(null); };
+    router.events.on("routeChangeComplete", close);
+    return () => router.events.off("routeChangeComplete", close);
+  }, [router.events]);
 
-
-        },
-        {
-          name:"Carbon Steel",
-          link:"/material/CarbonSteel"
-        },
-      ]
-
-    },
-    {
-      name:"Quality",
-      link:"/quality"
-    },
-    {
-      name:"Contact",
-      link:"/contact"
-    },
-    // {
-    //   name:"Gallery",
-    //   link:"/"
-    // }
-  ]
-  Router.events.on('routeChangeComplete',(url)=>{
-    setOpen(false)
-  })
-  const showSubmenuMobile=(name)=>{
-    console.log("name",name)
-    setMobileHeaderChildShow(
-      {
-        ...mobileheaderChildShow,
-        [name]:!mobileheaderChildShow[name]
-      }
-    )
-  }
-    const downloadPdf = () => {
-      const anchor = document.createElement("a");
-      anchor.href = "/MarutiSteelAlloysCatalogue.pdf"; // Adjust the path to your PDF file
-      anchor.target = "_blank";
-      anchor.download = "MarutiSteelAlloysCatalogue.pdf"; // Set the desired filename for download
-      anchor.click();
-    };
-  const [options, setOptions] = useState([]);
-  const handleSearch = (value) => {
-   const searchdfhesult= searchLabelsAndValuesByText(data,value)
-    setOptions(value ? searchResult(searchdfhesult) : []);
-  };
-  const onSelect = (value) => {
-    onSearchClose()
-  };
-
-  function searchLabelsAndValuesByText(objects, searchText) {
-    const matchingItems = [];
-
-    function searchRecursive(items) {
-      for (const item of items) {
-        if (item.name.toLowerCase().includes(searchText.toLowerCase())) {
-          matchingItems.push({ label: item.name, value: item.link });
-        }
-        if (item.submenu) {
-          searchRecursive(item.submenu);
-        }
-      }
-    }
-
-    searchRecursive(objects);
-    return matchingItems;
-  }
-
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+  }, [open]);
 
   return (
-    <div
-      className="px-[5%] transition-all duration-500 shadow-headerShadow h-[60px] flex items-center justify-center z-[1000] bg-white w-full"
-      style={{
-        position: fixed ? "fixed" : "relative",
-        top: fixed ? "0px" : null,
-      }}
-    >
-      <div className="flex items-center justify-between w-full">
-        <div className="text-[1.6rem] h-full font-heading font-medium text-dark-cl">
-          <Image
-            className="h-[50px]"
-            src={websiteData.logo}
-            alt={websiteData.name}
-            width={200}
-            height={70}
-          />
-        </div>
-        <div className="flex items-center gap-5">
-          <ul className="hidden items-center justify-center gap-3 md:flex">
-            {data.map((item) => {
-              return (
-                <li
-                  key={item.name}
-                  className="text-[1.1rem] font-poppins font-medium rounded-md hover:text-dark-pink text-primary-clr h-[60px] px-2 flex items-center justify-center relative group"
+    <>
+    <header className="sticky top-0 z-[1000] bg-white/95 backdrop-blur border-b border-slate-200">
+      <div className="container-x flex items-center justify-between h-[68px]">
+        <Link href="/" aria-label="Maruti Steel Alloys - Home" className="flex items-center shrink-0">
+          <Image src={websiteData.logo} alt="Maruti Steel Alloys logo" width={180} height={60} className="h-[46px] w-auto" priority />
+        </Link>
+
+        <nav aria-label="Main" className="hidden lg:block">
+          <ul className="flex items-center gap-1">
+            {NAV.map((item) => (
+              <li key={item.name} className="relative group">
+                <Link
+                  href={item.link}
+                  className={`flex items-center gap-1 px-2 xl:px-3 py-2 rounded-md text-[0.92rem] font-medium ${
+                    isActive(path, item.link) ? "text-brand" : "text-slate-700 hover:text-brand"
+                  }`}
                 >
-                  <Link href={item.link}>{item.name}</Link>{" "}
-                  {item.submenu ? (
-                    <FiPlus className="ml-[5px] cursor-pointer" />
-                  ) : null}
-                  {item.submenu ? (
-                    <ul className="top-[60px] absolute w-fit bg-white text-gray-900 shadow-boxshadow pt-2 border-t-2 border-dark-cl hidden group-hover:block">
-                      {item.submenu.map((each) => {
-                        return (
-                          <li
-                            key={each.name}
-                            className="text-[1rem]  whitespace-nowrap hover:text-dark-pink text-primary-clr h-[40px] px-5 border-b border-blue-dark flex items-center justify-between hover:border-l-2 relative childNav "
+                  {item.name}
+                  {item.submenu ? <FiChevronDown className="text-[0.9rem] opacity-70" /> : null}
+                </Link>
+                {item.submenu ? (
+                  <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity duration-150 absolute left-0 top-full pt-2">
+                    <ul className={`card p-2 min-w-[240px] ${item.submenu.length > 8 ? "grid grid-cols-2 min-w-[440px]" : ""}`}>
+                      {item.submenu.map((sub) => (
+                        <li key={sub.link}>
+                          <Link
+                            href={sub.link}
+                            className={`block px-3 py-2 rounded-md text-[0.9rem] ${
+                              path === sub.link ? "bg-slate-100 text-brand" : "text-slate-700 hover:bg-slate-50 hover:text-brand"
+                            }`}
                           >
-                            <Link href={each.link}>{each.name}</Link>
-
-                            {each.submenu ? <LiaAngleRightSolid /> : null}
-
-                            {each.submenu ? (
-                              <ul className="left-[101%] absolute top-[-2px] bg-white text-gray-900 shadow-boxshadow border-t-2 border-blue-dark ">
-                                {each.submenu.map((every) => {
-                                  return (
-                                    <li
-                                      key={every.name}
-                                      className="text-[1rem] bg-white whitespace-nowrap h-[40px] px-5 hover:text-dark-pink text-primary-clr  border-b border-blue-dark flex items-center justify-between hover:border-l-2 relative"
-                                    >
-                                      <Link href={every.link}>
-                                        {every.name}
-                                      </Link>
-                                    </li>
-                                  );
-                                })}
-                              </ul>
-                            ) : null}
-                          </li>
-                        );
-                      })}
+                            {sub.name}
+                          </Link>
+                        </li>
+                      ))}
                     </ul>
-                  ) : null}
-                </li>
-              );
-            })}
+                  </div>
+                ) : null}
+              </li>
+            ))}
           </ul>
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <a href={CATALOGUE_PDF} download="Maruti-Steel-Alloys-Catalogue.pdf" className="hidden 2xl:inline-flex btn-outline h-10 px-4">
+            <FiDownload /> Catalogue
+          </a>
+          <Link href="/contact" className="hidden sm:inline-flex lg:hidden xl:inline-flex btn-primary h-10 px-4">
+            Get a Quote
+          </Link>
           <button
-            onClick={downloadPdf}
-            className=" hidden h-[40px] bg-dark-cl text-white rounded-md px-3 text-[1.2rem] font-exo md:flex items-center justify-center"
+            type="button"
+            onClick={() => setOpen(true)}
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 text-slate-700"
+            aria-label="Open menu"
           >
-            Catalogue
+            <FiMenu className="text-[1.3rem]" />
           </button>
-          <div className="flex items-center gap-5">
-            <FaSearch
-              onClick={showSearchtDrawer}
-              className="text-[1.2rem] cursor-pointer"
-            />
-            <FaBars
-              onClick={showDrawer}
-              className="text-[1.2rem] cursor-pointer md:hidden"
-            />
+        </div>
+      </div>
+
+    </header>
+
+      {/* Mobile menu (outside <header>: backdrop-blur would trap position:fixed) */}
+      {open ? (
+      <div className="lg:hidden fixed inset-0 z-[1001]" role="dialog" aria-modal="true" aria-label="Menu">
+        <div className="absolute inset-0 bg-slate-900/40" onClick={() => setOpen(false)} />
+        <div className="absolute right-0 top-0 h-full w-[85%] max-w-[340px] bg-white shadow-xl flex flex-col">
+          <div className="flex items-center justify-between h-[68px] px-4 border-b">
+            <span className="font-display font-bold text-navy">Menu</span>
+            <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="w-10 h-10 inline-flex items-center justify-center rounded-lg border border-slate-200">
+              <FiX className="text-[1.2rem]" />
+            </button>
+          </div>
+          <ul className="flex-1 overflow-y-auto p-3">
+            {NAV.map((item) => (
+              <li key={item.name} className="border-b border-slate-100 last:border-0">
+                <div className="flex items-center justify-between">
+                  <Link href={item.link} className={`block py-3 px-2 font-medium ${isActive(path, item.link) ? "text-brand" : "text-slate-800"}`}>
+                    {item.name}
+                  </Link>
+                  {item.submenu ? (
+                    <button
+                      type="button"
+                      aria-label={`Show ${item.name}`}
+                      onClick={() => setExpanded(expanded === item.name ? null : item.name)}
+                      className="w-10 h-10 inline-flex items-center justify-center"
+                    >
+                      <FiChevronDown className={`transition-transform ${expanded === item.name ? "rotate-180" : ""}`} />
+                    </button>
+                  ) : null}
+                </div>
+                {item.submenu && expanded === item.name ? (
+                  <ul className="pb-2 pl-3">
+                    {item.submenu.map((sub) => (
+                      <li key={sub.link}>
+                        <Link href={sub.link} className="block py-2 px-2 text-[0.92rem] text-slate-600 hover:text-brand">
+                          {sub.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+          <div className="p-4 border-t grid gap-2">
+            <Link href="/contact" className="btn-primary w-full">Get a Quote</Link>
+            <a href={CATALOGUE_PDF} download="Maruti-Steel-Alloys-Catalogue.pdf" className="btn-outline w-full">
+              <FiDownload /> Download Catalogue
+            </a>
           </div>
         </div>
       </div>
-      <Drawer
-        title="Maruti Steel Alloys"
-        width={300}
-        placement="right"
-        onClose={onClose}
-        open={open}
-      >
-        <div className="">
-          <ul>
-            {data.map((item, index) => {
-              return (
-                <li key={index} className=" text-[1.2rem] pb-[10px] font-Roboto font-medium">
-                  <div className="flex items-center" key={item.name}>
-                    <Link href={item.link}>{item.name}</Link>
-                    {item.submenu ? (
-                      mobileheaderChildShow[item.name] ? (
-                        <FaMinus
-                          className="ml-[5px] cursor-pointer"
-                          onClick={() => showSubmenuMobile(item.name)}
-                        />
-                      ) : (
-                        <FiPlus
-                          className="ml-[5px] cursor-pointer"
-                          onClick={() => showSubmenuMobile(item.name)}
-                        />
-                      )
-                    ) : null}
-                  </div>
-                  {item.submenu ? (
-                    <ul
-                      className={`h-fit ml-5 shadow ${
-                        mobileheaderChildShow[item.name] ? "" : "hidden"
-                      }`}
-                    >
-                      {item.submenu.map((item, index) => {
-                        return (
-                          <li  className="px-2 py-2" key={item.name}>
-                            <div className="flex items-center">
-                              <Link href={item.link}>{item.name}</Link>
-                              {item.submenu ? (
-                                mobileheaderChildShow[item.name] ? (
-                                  <FaMinus
-                                    className="ml-[5px] cursor-pointer"
-                                    onClick={() => showSubmenuMobile(item.name)}
-                                  />
-                                ) : (
-                                  <FiPlus
-                                    className="ml-[5px] cursor-pointer"
-                                    onClick={() => showSubmenuMobile(item.name)}
-                                  />
-                                )
-                              ) : null}
-                            </div>
-                            {item.submenu ? (
-                              <ul
-                                className={`h-fit ml-5 shadow ${
-                                  mobileheaderChildShow[item.name]
-                                    ? ""
-                                    : "hidden"
-                                }`}
-                              >
-                                {item.submenu.map((item, index) => {
-                                  return (
-                                    <li className="px-2 py-2" key={item.name}>
-                                      <Link href={item.link}>{item.name}</Link>
-                                    </li>
-                                  );
-                                })}
-                              </ul>
-                            ) : null}
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  ) : null}
-                </li>
-              );
-            })}
-          </ul>
-          <button
-            onClick={downloadPdf}
-            className="h-[50px] bg-dark-cl text-white rounded-md px-3 text-[1.3rem] font-exo md:flex items-center justify-center mt-4"
-          >
-            Catalogue
-          </button>
-        </div>
-      </Drawer>
-      <Drawer
-        title={` Search More About Products...`}
-        placement="top"
-        height={150}
-        onClose={onSearchClose}
-        open={openSearch}
-      >
-        <div className="">
-          <AutoComplete
-            dropdownMatchSelectWidth={252}
-            style={{
-              width: '100%',
-            }}
-            options={options}
-            onSelect={onSelect}
-            onSearch={handleSearch}
-          >
-            <Input.Search size="large" placeholder="Search here...!" enterButton />
-          </AutoComplete>
-        </div>
-      </Drawer>
-    </div>
+      ) : null}
+    </>
   );
-}
+};
 
-export default Header
+export default Header;

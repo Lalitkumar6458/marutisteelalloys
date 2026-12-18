@@ -4,11 +4,10 @@ import React from 'react'
 import { BiArrowFromLeft } from 'react-icons/bi';
 import img from "../../public/Images/ProductMain/Group 1095.jpg";
 const Application = ({name}) => {
-  console.log("img", img);
   return (
     <div className="mt-9 mb-6">
-      <div className=" border-b border-gray-500">
-        <h3 className="text-[1.6rem] md:text-[2rem] font-Roboto font-semibold border-b-2 border-mainRed w-fit text-dark-cl">
+      <div className="border-b border-slate-200 pb-3">
+        <h3 className="text-[1.4rem] md:text-[1.7rem] font-display font-bold text-slate-900">
           Applications and Uses of {name}
         </h3>
       </div>
@@ -19,7 +18,7 @@ const Application = ({name}) => {
             {applicationsData.listdata.map((item) => {
               return (
                 <li
-                  className="text-[1rem] md:text-[1.3rem] font-poppins mb-3 flex items-center gap-2"
+                  className="text-[0.98rem] md:text-[1.05rem] text-slate-700 mb-3 flex items-center gap-2"
                   key={item}
                 >
                   <BiArrowFromLeft />
@@ -30,7 +29,7 @@ const Application = ({name}) => {
           </ul>
         </div>
         <div className="">
-          <img src={img.src}/>
+          <img src={img.src} alt={`Applications of ${name}`} loading="lazy" className="w-full h-auto rounded-xl" />
         </div>
       </div>
     </div>

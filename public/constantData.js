@@ -6,10 +6,15 @@ export const websiteData = {
         officeNo:["02266393892"],
         contactPerson: ["Mr.Bharat Modi"],
         email: ["marutisteela@gmail.com"],
-        address: ["42, Devidas Mansion, 1st Carpenter Street, C.P. Tank, Mumbai- 400 004."]
+        address: ["42, Devidas Mansion, 1st Carpenter Street, C.P. Tank, Mumbai- 400 004."],
+        landline: "022-6639 3892",
+        website: "www.marutisteelalloys.com"
     },
+    gstNo: "27BREPG1665F1ZY",
+    tagline: "An ISO 9001:2015 Certified Company",
     footerData: {
-        about: "Maruti Steel Alloys is rapidly establishing itself as a prominent frontrunner within the Pipes and Tubes industry. With a specialization in Stainless Steel Pipes, Stainless Steel Tubes, Pipe Fittings, Flanges, Socketweld Fittings, Screwed Fittings, Fasteners, and Valves, Maruti Steel Alloys stands out as a premier stockist and supplier in India.",
+        about: "Maruti Steel Alloys is an ISO 9001:2015 certified manufacturer, stockist and supplier of stainless steel, carbon steel, alloy steel, duplex and nickel alloy pipes, tubes, buttweld & forged fittings, flanges, sheets, plates, fasteners and dairy fittings from Mumbai, India. We also undertake fabrication jobs as per customer drawing.",
+        aboutOld: "Maruti Steel Alloys is rapidly establishing itself as a prominent frontrunner within the Pipes and Tubes industry. With a specialization in Stainless Steel Pipes, Stainless Steel Tubes, Pipe Fittings, Flanges, Socketweld Fittings, Screwed Fittings, Fasteners, and Valves, Maruti Steel Alloys stands out as a premier stockist and supplier in India.",
         footerBottom: "Manufacturer, Fabricator, Stockholder, Suppliers, Traders, Wholesaler, Dealer, Distributor, Importer, Exporter, Stockist of Alloy Steel Tubes & Carbon Steel Pipe Nickel - Monel® - Inconel® - Incoloy® - Hastelloy® - Alloy 20 - Duplex - Olets® are the registered trademarks of their respective owners."
     }
 }
@@ -19,14 +24,23 @@ export const pipeData = {
     name: "Pipe",
     ogImg:"/Images/ProductMain/pipe/pipeImg.jpg",
     img: require("./Images/ProductMain/pipe/pipeImg.jpg"),
-    text1: "That's great to hear! Maruti Steel Alloys seems to be a reputable company in the pipe supply industry, known for its high-quality products and wide range of applications. Offering corrosion-resistant, durable, and heat-resistant pipes is essential for various industries such as shipbuilding, chemical, aerospace, power plants, and sugar mills, where the quality of materials is crucial for safety and performance.",
+    text1: "Maruti Steel Alloys is an ISO 9001:2015 certified manufacturer, stockist and supplier of seamless, welded, ERW, EFW and HSAW spiral pipes in Mumbai, India. We supply stainless steel, carbon steel, alloy steel, duplex, super duplex and nickel alloy pipes from 1/8\" NB to 82\" NB in Sch 5 to Sch XXS, with lengths up to 15 meters and custom cut lengths. Every pipe is supplied with EN 10204 3.1 / 3.2 mill test certificates and third-party inspection on request for refineries, petrochemicals, oil & gas, chemicals, fertilizers, power and sugar plants.",
     text2: "Maruti Steel Alloys holds a distinguished reputation as a premier pipe supplier in India, serving a global clientele across five continents and spanning over 26 countries. Renowned for our pipes' unmatched reliability and exceptional quality, we consider our clients as partners and prioritize their satisfaction above all. Operating under Maruti Steel Alloys, we offer an extensive range of pipes in various shapes, sizes, and specifications, ensuring a tailored solution for every need. Committed to continuous excellence, we strive to elevate industry standards and redefine the benchmarks for quality and dependability on a global scale.",
     text3: "At Maruti Steel Alloys, each pipe is meticulously crafted in adherence to both national and international quality standards. Our team of adept professionals harnesses cutting-edge technology and advanced machinery to ensure the production of top-tier pipes. Rigorous testing of these pipes, constructed from premium raw materials, is a standard practice. Under the guidance of our proficient experts, the entire process is scrupulously monitored, leaving no room for defects in the end product. Through multiple stages of testing, we guarantee the delivery of pipes of the utmost quality to our valued customers.",
     heading:"Stainless Steel Pipes, ERW Pipes Supplier, Welded Pipes Stockist in India.",
     "Specifications": {
-        "Types": "Round, Square, Rectangular, Hydraulic Etc",
-        Size: '1/8"NB to 24"NB & 1/4"OD TO 24"OD AND 6.35mm to 254mm OD Thickness: 0.6mm to 20mm',
-        Standards: "ASME/ANSI B16.11, MSS-SP-97, MSS-SP-79, JIS B2316, BS 3799"
+        "Seamless Pipes Size": '1/8" NB to 24" NB, Sch 10 to Sch XXS, 1/4" OD to 8" OD',
+        "Welded Pipes Size": '1/8" NB to 82" NB, Sch 5 to Sch XXS, 1/4" OD to 8" OD',
+        "Types": "Round, Square, Rectangle, Hydraulic, Honed Tubes",
+        "Form": "Seamless / ERW / EFW / HSAW Spiral / Fabricated / Welded",
+        "Length": "Up to 15 meters, custom cut lengths",
+        "Stainless Steel": "ASTM A312, A358, A269, A213, A270, A249 GR. TP 304, 304L, 304H, 310S, 310H, 316, 316Ti, 316L, 316H, 316LN, 317, 317L, 321, 347, 904L",
+        "Alloy Steel": "ASTM / ASME A335 P1, P5, P9, P11, P12, P22, P23, P91",
+        "Carbon Steel": "ASTM / ASME A53 GR. A & B, ASTM A106 GR. A, B & C, API 5L GR. B, API 5L X42, X46, X56, X60, X65 & X70, A333 Gr. 6",
+        "Duplex & Super Duplex": "ASTM A790 / ASME SA790 UNS S32205, S31803, S32750, S32760",
+        "Nickel Alloy": "Nickel, Monel, Inconel, Hastelloy, Titanium, Cupro-Nickel, Alloy 20, Incoloy, Copper, Brass, Tantalum, Aluminium, Zinc, Lead etc.",
+        "Copper Alloy": "ASME SB 466 UNS NO. C70600 (CU-NI-90/10), C71500 (CU-NI-70/30)",
+        "Test Certificate": "EN 10204 3.1 / 3.2, Third Party Inspection (TPI) on request"
     },
     heading:"Stainless Steel Pipes, ERW Pipes Supplier, Welded Pipes Stockist in India.",
     type: [
@@ -192,9 +206,14 @@ export const tubeData = {
     text3: "Every tube supplied by Maruti Steel Alloys adheres to both national and international quality standards. To ensure the delivery of premium quality tubes, our team of skilled professionals rigorously tests each product in accordance with established protocols.",
     heading:"Stainless Steel Tubes, ERW Tubes Supplier, Welded Tubes Stockist in India.",
     "Specifications": {
-        "Types": "Round, Seamless, ERW, Rectangular, Hydraulic Etc",
-        Size: '1/2″OD TO 8″OD',
-        Standards: "ASME/ANSI B16.11, MSS-SP-97, MSS-SP-79, JIS B2316, BS 3799"
+        "Types": "Round, Square, Rectangle, Hydraulic, Honed, 'U' Tubes, Corrugated Tubes, Section Tubes",
+        "Seamless Tubes Size": '1/4" OD to 8" OD',
+        "Form": "Seamless / ERW / Welded / Fabricated",
+        "Length": "Up to 15 meters, custom cut lengths",
+        "Stainless Steel": "ASTM A213, A269, A270, A249 GR. TP 304, 304L, 304H, 310S, 316, 316L, 316Ti, 317L, 321, 347, 904L",
+        "Alloy Steel": "ASTM / ASME A213 T5, T9, T11, T22, T91",
+        "Nickel & Copper Alloy": "Monel, Inconel, Incoloy, Hastelloy, Titanium, Cupro-Nickel 90/10 & 70/30 (ASME SB 466)",
+        "Test Certificate": "EN 10204 3.1 / 3.2, Third Party Inspection (TPI) on request"
     },
     type: [
         {
@@ -227,9 +246,15 @@ export const FlangesData = {
         "Flanges Types": "Slip-on Flange, Lap Joint Flange, Weld Neck Flange, Blind Flange, Ring Joint Face (RTJ) Flange, Socketweld Flange, Threaded Flange, Long Welding Neck, Orifice Flange",
         Class:"150 LBS, 300 LBS, 600 LBS, 900 LBS, 1500 LBS, 2500 LBS ASA 150, ASA 300, PN 6,10,16,25, 40,64,100,160 ETC. available with NACE MR 01-75",
         
-        Size: '1/2″ (15 NB) to 48″ (1200NB) DN10~DN5000',
+        Size: '1/8" NB to 72" NB (DN6 ~ DN1800), big size flanges as per drawing',
         Type:"Raised Face (RF), Flat Face (FF), Ring Type Joint (RTJ), Lap-Joint Face (LJF), Large Male-Female (LMF), Small Male-Female (SMF), Large Tongue & Groove, Small Tongue, Groove",
-        Standards: "ASME/ANSI B16.11, MSS-SP-97, MSS-SP-79, JIS B2316, BS 3799"
+        "Dimension Standards": "ASME / ANSI B16.5, B16.47 Series A & B, B16.48, MSS SP-44, EN 1092-1, DIN, BS 4504, as per customer drawing",
+        "Stainless Steel": "ASTM A182 F304, F304L, F304H, F310S, F310, F316, F316Ti, F316L, F316H, F316LN, F317, F317L, F321, F347, F904L",
+        "Alloy Steel": "ASTM A182 F1, F5, F9, F11, F12, F22, F91",
+        "Carbon Steel": "ASTM A105 / A105N, A350 LF1, LF2 CL1/CL2, LF3 CL1/CL2, A694 F42, F46, F48, F50, F52, F56, F60, F65, F70",
+        "Duplex & Super Duplex": "ASTM / ASME A/SA 182 F44, F45, F51, F53, F55, F60, F61, UNS S32205, S31803, S32750, S32760",
+        "Nickel Alloy": "Nickel, Monel, Inconel, Hastelloy, Titanium, Cupro-Nickel, Alloy 20, Incoloy, Copper, Brass, Tantalum, Aluminium, Zinc, Lead etc.",
+        "Test Certificate": "EN 10204 3.1 / 3.2, Third Party Inspection (TPI) on request"
     },
     type: [
         {
@@ -452,7 +477,7 @@ export const SheetPlateData = {
     text1: "Maruti Steel Alloys stands as a premier supplier and exporter of exceptional stainless steel sheets and plates, ranging in thickness from 0.3mm to 120mm. Our products have found extensive applications across various industries. Additionally, we specialize in nickel and copper alloys, stainless and duplex steel, as well as carbon and alloy steel materials, all of which are employed in the fabrication of our sheets and plates.",
     text2: "We are committed to providing our clients with an extensive selection of Sheets and Coils, available in various specifications to suit their unique needs. Catering to diverse industries, our range is renowned for its exceptional corrosion resistance, durability, and high structural integrity.",
     text3: "We offer our clients premium Plates crafted from high-grade stainless steel. These plates cater to the distinct requirements of various industries and are recognized for their attributes such as exceptional flexibility, corrosion resistance, and extended longevity. Furthermore, we possess the capability to tailor our range according to the specific needs of our customers.",
-    heading:"PTFE Sheet Gasket, Expanded PTFE Gasket Supplier, Flange Insulation Gasket Stockist in India.",
+    heading:"Stainless Steel Sheets, Plates, Chequered & Perforated Sheets Stockist in Mumbai, India.",
     "Specifications": {
         Size:"1000 mm x 2000 mm, 1220 mm x 2440 mm, 1500 mm x 3000 mm, 2000 mm x 2000 mm, 2000 mm x 4000 mm",
         "Thickness":"0.1mm to 12 mm Thk",
@@ -473,14 +498,14 @@ export const CoilsStripData = {
     text1: "We ensure secure transportation of Coils & Strips through effective packaging, employing wooden cases or crates to safeguard against external damage. Our dedicated inspection and testing team meticulously evaluates these stainless steel coils on diverse parameters, assuring the quality and integrity of the final product. Additionally, independent examination is conducted to further validate the product's specifications.",
     text2: "Our commitment to quality is demonstrated through our provision of annealed coils, accompanied by standard test certifications. Furthermore, this product undergoes reinforcement through evaluations conducted by accredited organizations and private laboratory testing. This rigorous approach ensures that our stainless steel coils meet the highest industry standards and exceed expectations.",
     text3: "Our clientele benefits from our exceptional Coils & Strips crafted from high-grade stainless steel. These products are designed to meet the unique demands of diverse industries and are acclaimed for their outstanding attributes, including remarkable flexibility, corrosion resistance, and prolonged durability. Moreover, our adeptness in customization allows us to align our offerings precisely with the individual requirements of our valued customers.",
-    heading:"PTFE Sheet Gasket, Expanded PTFE Gasket Supplier, Flange Insulation Gasket Stockist in India.",
+    heading:"Stainless Steel Coils, Strips & Slit Coils Supplier and Stockist in India.",
     "Specifications": {
         Standards:"ASTM A240 / ASME SA240",
         Size:"1000 mm x 2000 mm, 1220 mm x 2440 mm, 1500 mm x 3000 mm, 2000 mm x 2000 mm, 2000 mm x 4000 mm",
         "Thickness":"4mm-100mm",
         Width:"1000mm, 1219mm, 1500mm, 1800mm, 2000mm, 2500mm, 3000mm, 3500mm, etc",
         Length:"2000mm, 2440mm, 3000mm, 5800mm, 6000mm, etc",
-        Form:"Coils & Stirps, Foils, Rolls, Plain Sheet, Shim Sheet, Designer Sheet, Chequered Plate, Strip, Flats, Blank (Circle), Ring (Flange) etc.",
+        Form:"Coils & Strips, Foils, Rolls, Plain Sheet, Shim Sheet, Designer Sheet, Chequered Plate, Strip, Flats, Blank (Circle), Ring (Flange) etc.",
         Finish:"Hot rolled plate (HR), Cold rolled sheet (CR), 2B, 2D, BA NO(8), SATIN (Met with Plastic Coated)",
         Surface:"2B, 2D, BA, NO.1, NO.4, NO.8, 8K, mirror, checkered, embossed, hair line, sand blast, Brush, etching, etc" 
     },
@@ -535,10 +560,17 @@ export const ButtweldWeldPipeFittingsData={
     text3: "Quality is at the core of our Buttweld Pipe Fittings. We are committed to providing you with products that not only meet industry standards but exceed your expectations. Our fittings are crafted from high-grade materials known for their durability and resistance to corrosion, erosion, and wear. This ensures that the fittings maintain their integrity even in the most challenging environments, offering lasting reliability and reducing maintenance hassles.",
     heading:"A trusted source for 45DegreeElbow, 90Degree Elbow, 180Degree elbow, and Reducer in India",
     "Specifications": {
-        "Material": "Stainless Steel ASTM A182 F304, F304L, F306, F316L, F304H, F309S, F309H, F310S, F310H, F316TI, F316H, F316LN, F317, F317L, F321, F321H, F11, F22, F91, F347, F347H, F904L ASTM A312/A403 TP304, TP304L, TP316, TP316L Carbon Steel ASTM A105, A350 LF2, A106 Gr.B, A234 WPB",
-        Dimension:"ASME 16.11, MSS SP-79, 83, 95, 97, BS 3799",
-        Pressure:"3000LBS, 6000LBS, 9000LBS",
-        Size: '1/8"~4" (DN6~DN100)',
+        "Seamless Size": '1/8" NB to 24" NB, Sch 10 to Sch XXS',
+        "Welded Size": '1/8" NB to 82" NB, Sch 5 to Sch XXS (15 NB to 3000 NB on request)',
+        "Types": "Elbow 45° / 90° / 180°, Tee, Reducing Tee, Cross, Concentric & Eccentric Reducer, Long & Short Stub End, Return Bend, Cap, Collar, Mitre Bend, Insert",
+        "Form": "Seamless / Welded / Fabricated",
+        "Dimension Standards": "ASME B16.9, B16.28, MSS SP-43, MSS SP-75",
+        "Stainless Steel": "ASTM A403 WP 304, 304L, 304H, 310S, 310H, 316, 316Ti, 316L, 316H, 316LN, 317, 317L, 321, 347, 904L",
+        "Alloy Steel": "ASTM / ASME A234 WP1, WP5, WP9, WP11, WP12, WP22, WP23, WP91",
+        "Carbon Steel": "ASTM A234 WPB, A420 WPL3 / WPL6, MSS-SP-75 WPHY 42 / 46 / 52 / 56 / 60 / 65 / 70",
+        "Duplex & Super Duplex": "ASTM A815 UNS S32205, S31803, S32750, S32760",
+        "Nickel Alloy": "Nickel, Monel, Inconel, Hastelloy, Titanium, Cupro-Nickel, Alloy 20, Incoloy",
+        "Test Certificate": "EN 10204 3.1 / 3.2, Third Party Inspection (TPI) on request"
     },
     type: [
         {
@@ -805,7 +837,7 @@ export const StainlessSteel={
     text1: "Maruti Steel alloy stands at the forefront as a distinguished supplier, exporter, and stockist of Stainless Steel Products in India. Renowned for delivering unmatched quality, our Stainless Steel Products excel in corrosion resistance, durability, and exceptional heat tolerance. These products find wide-ranging applications across industries such as Shipbuilding, Chemical, Aerospace, Power Plant, and Sugar Mills, among others.",
     text2: "Our forte lies in supplying an array of stainless steel products, including Stainless Steel Pipes, Stainless Steel Tubes, Stainless Steel Pipe Fittings, Stainless Steel Flanges, Stainless Steel Socketweld Fittings, Stainless Steel Screwed Fittings, Stainless Steel Fasteners, Stainless Steel Valves, and much more. At  Maruti Steel alloys, we provide a comprehensive range that caters to a multitude of applications across various industries.",
     text3: "Explore our collection of top-quality stainless steel products, designed for exceptional durability and performance. From pipes and fittings to fasteners and valves, we deliver excellence in every piece.",
-    heading:"Socket Weld Fittings, Full Coupling Socket Weld Fitting, Half Coupling Socket Weld Supplier, Socket Weld Elbow, Socket Weld Tee Stockist in India.",
+    heading:"Stainless Steel Pipes, Tubes, Fittings, Flanges, Sheets & Fasteners Stockist in India.",
     "Specifications": {
         "Stainless Steel Grades": "201, 202, 205, 301, 302, 303, 304, 304l, 308,309, 309s, 310, 310s, 314, 316, 316l, 316ti, 317, 317l, 321, 347, 405, 409, 429, 430, 430f, 430fse, 434, 436, 442, 446, 403, 410, 414,416, 416se, 420,420f, 422, 431, 440a, 440b,440c, 501, 502, 630 (17-4 PH).",
         Standard:'ASTM, ASME, DIN, JIS, BS, and all International Standards',
@@ -911,7 +943,7 @@ export const SpecialAlloysgrade = [
       text1:
         "Inconel Alloys 600, 601, 625, 718, 800, 825 Supplier,Inconel Round Bars & Wires, Inconel Pipes & Tubes, Incoloy Alloy Sheets & Plates, Inconel Flanges & Pipe Fittings Stockiest & Exporters in India",
       text2:
-        "Inconel Alloys are combo of nickel and chromium which have variety of applications. The specialty of these alloys is, they can withstand at both extreme pressures and elevated temperature. Nakshatra Steel & Alloys is an exemplary Inconel Alloys supplier in the contemporary market.",
+        "Inconel Alloys are combo of nickel and chromium which have variety of applications. The specialty of these alloys is, they can withstand at both extreme pressures and elevated temperature. Maruti Steel Alloys is an exemplary Inconel Alloys supplier in the contemporary market.",
       text3:
         "Inconel Sheets & Plates have innumerous applications in Chemical and Petrochemical Processing industries. Inconel Pipe Fittings are employed in Heat exchangers and Pressure Vessels. Our Inconel Fasteners are equipped in super heaters and re-heaters in Power plants.",
       text4:
@@ -966,7 +998,7 @@ export const SpecialAlloysgrade = [
       text1:
         "India’s Leading Monel Alloy 400 / K500 Supplier Monel Round Bars & Wires, Monel Alloy Pipes & Tubes, Monel Sheets & Plates, Monel Alloy Flanges & Pipe Fittings Stockiest & Exporters in India",
       text2:
-        "Monel Alloy is noted for its exceptional properties. It is a combination of nickel and copper as primary elements, and manganese, iron, copper, and silicon as secondary elements. Nakshatra Steel & Alloys is a renowned Monel Alloys Supplier. We adapt phenomenal methods like machining, welding, hot working and cold working to fabricate Monel 400 and Monel K500.",
+        "Monel Alloy is noted for its exceptional properties. It is a combination of nickel and copper as primary elements, and manganese, iron, copper, and silicon as secondary elements. Maruti Steel Alloys is a renowned Monel Alloys Supplier. We adapt phenomenal methods like machining, welding, hot working and cold working to fabricate Monel 400 and Monel K500.",
       text3:
         "Monel Pipes & Tubes are resistant to many precarious chemicals and seawater.. Monel Pipe Fittings manufactured by us sustain strength in elevated temperatures as well. On the other hand our Monel Flanges remain ductile without becoming brittle though they are cooled extremely. These flanges are tough and durable though they are expensive than Stainless Steel Flanges. Thus we can say that they are more ductile compared to many ferrous flanges that become brittle easily.",
       text4:
@@ -1199,3 +1231,191 @@ export const SpecialAlloysgrade = [
     ],
   },
 ];
+
+/* ------------------------------------------------------------------
+   Content taken from the official company catalogue (2026 edition)
+   ------------------------------------------------------------------ */
+export const SITE_URL = "https://www.marutisteelalloys.com";
+export const CATALOGUE_PDF = "/MarutiSteelAlloysCatalogue.pdf";
+
+export const companyProfile = {
+  intro:
+    "Maruti Steel Alloys is a QMS ISO 9001:2015, EMS ISO 14001:2015, OHSAS ISO 45001:2015, PED (Pressure Equipment Directive) and CE (Europe) certified company, manufacturing and supplying the finest quality material in Alloy 20, SMO 254, Monel, Inconel, Titanium, Hastelloy, Duplex, Super Duplex, Stainless Steel, Carbon Steel and Alloy Steel in the form of welded, seamless, EFW and HSAW spiral pipes, tubes, fittings, flanges and more.",
+  fabrication:
+    "We also undertake fabrication jobs for our customers such as tube shell heat exchangers, ring puddle pipes, air dryers, tanks and customised jobs as per drawing and customer requirement.",
+  speciality:
+    "Immediate response, excellent quality, quick delivery and customer satisfaction truly define Maruti Steel Alloys. We manufacture and specialise in buttweld fittings, forged fittings and flanges from 15 NB to 3000 NB in Nickel, Monel, Inconel, Incoloy, Hastelloy, Alloy 20, Duplex and Super Duplex with EN 10204 3.1 / 3.2 material test certificates and TPI inspection.",
+  industries:
+    "We supply to core industries like refineries & petrochemicals, oil & gas, chemicals & fertilizers, cement, engineering, construction, sugar, nuclear & thermal power and paper & pulp.",
+  whatWeDo:
+    "We are known for our quality products and excellent services. Every manufacturing phase is carried out with modern technique and under the surveillance of our quality team, which ensures all our products meet national and international standards.",
+  motto: "No compromise in quality is our motto",
+  aims:
+    "The main goal of Maruti Steel Alloys is high quality products. We have adopted quality analyst personnel to ensure complete satisfaction to our clients. As there is always a scope of betterment, we continually improve the quality of our products. From procurement of raw material till final delivery, at every stage our products are checked for various chemical and mechanical properties using equipment certified by the Government and its agencies.",
+  stockistOf:
+    "Stainless Steel, Carbon Steel, Alloy Steel, Sheet, Plate, Pipes, Coil, Circle, Round Bar, Flat Bar, Ferrous & Non-Ferrous Metals and all industrial raw material. New industrial project material supplier.",
+  healthyBusiness: "Honesty + Quality of Goods + Quick Service + Reasonable Rate = Good Health of Business",
+};
+
+export const certifications = [
+  { name: "ISO 9001:2015", desc: "Quality Management System" },
+  { name: "ISO 14001:2015", desc: "Environmental Management System" },
+  { name: "ISO 45001:2015", desc: "Occupational Health & Safety" },
+  { name: "PED", desc: "Pressure Equipment Directive" },
+  { name: "CE", desc: "European Conformity" },
+  { name: "MSME / Udyam", desc: "Registered Manufacturing Enterprise" },
+  { name: "IAF & JAS-ANZ", desc: "Accredited Certification" },
+  { name: "Make in India", desc: "Proudly Manufactured in India" },
+];
+
+export const authorisedBrands = [
+  "Jindal Stainless (JSL)", "Essar", "Jindal SAW Ltd.", "SAIL", "Ratnamani Metals & Tubes",
+  "Outokumpu", "POSCO", "Aperam", "Jindal Steel & Power", "Maharashtra Seamless",
+  "Venus Pipes & Tubes", "Laxcon", "Bajaj Mukand", "Nippon Steel", "Bureau Veritas Certified",
+];
+
+export const applicationIndustries = [
+  "Oil & Gas Industries", "Pharmacy Industries", "Steel & Power", "Engineering",
+  "Cement Industries", "Refinery Plant", "Shipbuilding", "Fire Fighting Systems",
+  "Chemical Industries", "Fertilizer", "Paper & Pulp Mills", "Sugar Industries",
+  "Water Piping Systems", "Beverage Industries", "Nuclear & Thermal Power", "Construction",
+];
+
+const C = "/Images/catalog/";
+export const catalogImages = {
+  hero: C + "industrial-plant.webp",
+  productRange: C + "product-range.webp",
+  pipesForging: C + "pipes-forging.webp",
+  refinery: C + "refinery-banner.webp",
+  team: C + "team-meeting.webp",
+  tpiHero: C + "tpi-hero.webp",
+  tpiCollage: C + "tpi-collage.webp",
+  application: C + "application-industries.webp",
+  brands: C + "authorised-dealers.webp",
+  certIso: C + "cert-iso-9001.webp",
+  certUdyam: C + "cert-udyam.webp",
+};
+
+export const catalogGallery = {
+  pipe: [
+    { src: C + "pipe-big-erw.webp", name: "Big Size ERW Pipes" },
+    { src: C + "pipe-round-tubes.webp", name: "Round Pipes & Tubes" },
+    { src: C + "pipe-nickel-alloy.webp", name: "Nickel Alloy Pipes" },
+    { src: C + "ss-pipe-1.webp", name: "Large Diameter SS Welded Pipes" },
+    { src: C + "ss-pipe-2.webp", name: "Stainless Steel Seamless Pipes" },
+    { src: C + "ss-pipe-4.webp", name: "Polished Stainless Steel Pipes" },
+    { src: C + "ss-pipe-5.webp", name: "Square & Rectangular Pipes" },
+    { src: C + "ss-pipe-3.webp", name: "Stainless Steel Pipe Bundles" },
+  ],
+  tubes: [
+    { src: C + "pipe-u-tubes.webp", name: "'U' Tubes" },
+    { src: C + "pipe-section-tubes.webp", name: "Section Tubes" },
+    { src: C + "pipe-corrugated-tubes.webp", name: "Corrugated Tubes" },
+    { src: C + "pipe-round-tubes.webp", name: "Round Pipes & Tubes" },
+    { src: C + "ss-pipe-6.webp", name: "Heat Exchanger Tube Bundle" },
+    { src: C + "ss-pipe-7.webp", name: "U-Bend Tube Bundles" },
+    { src: C + "ss-pipe-8.webp", name: "Shell & Tube Heat Exchanger" },
+  ],
+  flanges: [
+    { src: C + "fl-flanges.webp", name: "Flanges" },
+    { src: C + "fl-groove.webp", name: "Groove Flange" },
+    { src: C + "fl-sorf.webp", name: "SORF Flange" },
+    { src: C + "fl-nickel-blrf.webp", name: "Nickel Alloy BLRF" },
+    { src: C + "fl-cs-wnrf.webp", name: "Carbon Steel WNRF" },
+    { src: C + "fl-heavy-wnrf.webp", name: "Heavy WNRF Flange" },
+    { src: C + "fl-spectacle-blind.webp", name: "Spectacle Blind" },
+    { src: C + "fl-big-size.webp", name: "Big Size Flange" },
+  ],
+  pipeFettings: [
+    { src: C + "fit-buttweld.webp", name: "Buttweld Fitting" },
+    { src: C + "fit-forged.webp", name: "Forged Fitting" },
+    { src: C + "fit-nickel-alloy.webp", name: "Nickel Alloy Fittings" },
+    { src: C + "fit-carbon-steel.webp", name: "Carbon Steel Fitting" },
+    { src: C + "fit-flanges.webp", name: "Flanges" },
+    { src: C + "fit-valves.webp", name: "Valves" },
+  ],
+  valves: [{ src: C + "fit-valves.webp", name: "Industrial Valves" }],
+  SheetAndPlate: [
+    { src: C + "ss-sheet-1.webp", name: "Stainless Steel Sheets" },
+    { src: C + "ss-sheet-2.webp", name: "SS Sheets – Export Packing" },
+    { src: C + "ss-sheet-3.webp", name: "Stainless Steel Plates" },
+    { src: C + "ss-sheet-4.webp", name: "Chequered Plates" },
+    { src: C + "ss-sheet-7.webp", name: "Perforated Sheets" },
+    { src: C + "ss-sheet-8.webp", name: "Designer Perforated Sheets" },
+  ],
+  CoilsAndStirps: [
+    { src: C + "ss-sheet-5.webp", name: "Stainless Steel Coils" },
+    { src: C + "ss-sheet-6.webp", name: "Stainless Steel Slit Coils & Strips" },
+  ],
+};
+
+export const fabricationData = {
+  specs: {
+    Size: '1/8" NB to 72" NB, Thickness 0.80 mm to 50 mm THK',
+    Length: "Up to 30 meters, custom cut lengths",
+    Grades: "SMO 254, Monel, Inconel, Titanium, Duplex, Super Duplex, Hastelloy, Alloy 20, Stainless Steel, Carbon Steel, Alloy Steel etc.",
+    Jobs: "Tube shell heat exchangers, ring puddle pipes, air dryers, tanks, pipe spools, manifolds, U-bend bundles and customised jobs as per drawing",
+  },
+  images: [
+    { src: C + "fab-1.webp", name: "Tube sheet welding for heat exchanger" },
+    { src: C + "fab-2.webp", name: "Fabricated stainless steel pipe spools" },
+    { src: C + "fab-3.webp", name: "Valve & flange assembly" },
+    { src: C + "fab-4.webp", name: "Large diameter fabricated bend" },
+    { src: C + "fab-5.webp", name: "Fabricated pipe manifolds" },
+    { src: C + "fab-6.webp", name: "Fabricated mitre bends" },
+    { src: C + "fab-7.webp", name: "U-tube heat exchanger bundle" },
+    { src: C + "fab-8.webp", name: "Puddle pipes with flanges" },
+    { src: C + "fab-9.webp", name: "Skid mounted piping assembly" },
+  ],
+};
+
+export const manufacturingProcess = {
+  buttWelding: [
+    "Hot forming or extrusion method",
+    "Hydraulic bulge method – cold forming",
+    "UO or single weld seam method",
+    "Monaka or double weld seam method",
+    "Deep drawing method for caps",
+    "Flare method for stub ends",
+  ],
+  steps: [
+    { src: C + "mfg-buttweld-fitting.webp", name: "Buttweld Fitting Forming" },
+    { src: C + "mfg-flange-forging.webp", name: "Flange Forging" },
+    { src: C + "mfg-heat-treatment.webp", name: "Heat Treatment" },
+    { src: C + "mfg-rust-prevention.webp", name: "Rust Prevention for CS Flanges" },
+    { src: C + "mfg-final-inspection.webp", name: "Final Inspection" },
+    { src: C + "mfg-packing.webp", name: "Packing & Shipment" },
+  ],
+  hotForming: C + "mfg-butt-welding.webp",
+};
+
+export const weightFormulas = [
+  { name: "SS / CS Pipes & Tubes", formula: "(OD mm − WT mm) × WT mm × 0.02466 = Kg / Mtr" },
+  { name: "Stainless Steel Sheet", formula: "Length (mm) × Width (mm) × Thk (mm) × 8 = Kg / Sheet" },
+  { name: "Mild / Carbon Steel Sheet", formula: "Length (mm) × Width (mm) × Thk (mm) × 7.85 = Kg / Sheet" },
+  { name: "SS Sheet Circle & Blanks", formula: "OD (mm) × OD (mm) × Thk (mm) / 160 / 1000 = Kg / Pc" },
+  { name: "Stainless Steel Rounds", formula: "Dia (mm) × Dia (mm) × 0.00623 = Kg / Mtr" },
+  { name: "SS Hexagonal Rods", formula: "Dia (mm) × Dia (mm) × 0.00679 = Kg / Mtr" },
+  { name: "SS Square Rods", formula: "Dia (mm) × Dia (mm) × 0.00787 = Kg / Mtr" },
+  { name: "Copper Pipes", formula: "(OD mm − WT mm) × WT mm × 0.0285 = Kg / Mtr" },
+  { name: "Aluminium Pipes", formula: "(OD mm − WT mm) × WT mm × 0.0282 = Kg / Mtr" },
+  { name: "Aluminium Sheet", formula: "Length (mtr) × Width (mm) × Thk (mm) × 2.66 = Kg / Sheet" },
+  { name: "Lead Sheet", formula: "Length (mtr) × Width (mm) × Thk (mm) × 11.2 = Kg / Mtr" },
+  { name: "Sheet Width for Rolled & Welded Pipe", formula: "(OD mm − Thk mm) × 3.14 = Sheet Width (mm)" },
+  { name: "Square / Rectangle Pipes", formula: "(Sum of 4 sides (mm) / 3.14 − Thk mm) × Thk mm × 0.00756 = Kg / Feet" },
+  { name: "Metre to Feet", formula: "1 Mtr = 3.2808 Feet" },
+];
+
+/* SEO copy for every product / material route */
+export const productSeo = {
+  pipe: { title: "SS, CS & Alloy Steel Pipes Supplier in Mumbai | Seamless, ERW, Welded", description: "Stainless steel, carbon steel, alloy steel, duplex & nickel alloy seamless, ERW, EFW & welded pipes from 1/8\" to 82\" NB, Sch 5 to XXS. ISO 9001 certified pipe supplier in Mumbai, India." },
+  tubes: { title: "Stainless Steel Tubes, U Tubes & Heat Exchanger Tubes Supplier India", description: "Seamless & welded SS tubes, U-tubes, corrugated, section & hydraulic tubes in 304, 316L, 321, 904L, duplex and nickel alloys with EN 10204 3.1 certificates. Stockist in Mumbai." },
+  pipeFettings: { title: "Buttweld, Forged, Socket Weld & Threaded Pipe Fittings Manufacturer", description: "Buttweld & forged pipe fittings from 15 NB to 3000 NB – elbows, tees, reducers, caps, stub ends in SS, CS, alloy steel, duplex & Inconel. Manufacturer in Mumbai, India." },
+  flanges: { title: "Flanges Manufacturer in Mumbai | WNRF, SORF, Blind, Spectacle Blind", description: "SS, CS, alloy steel, duplex & nickel alloy flanges 1/8\" to 72\" NB, class 150# to 2500# – weld neck, slip-on, blind, spectacle blind, big size flanges as per ASME B16.5." },
+  fasteners: { title: "Stainless Steel Fasteners Supplier | Bolts, Nuts, Studs, Anchors", description: "SS, high tensile, duplex & nickel alloy fasteners – hex bolts, nuts, allen bolts, stud bolts, washers, anchors and rivets. Fasteners stockist in Mumbai, India." },
+  valves: { title: "Industrial Valves Supplier in Mumbai | Ball, Gate, Globe, Check Valves", description: "Ball, gate, globe, check, butterfly & plug valves in stainless steel, carbon steel and alloy steel for oil & gas, chemical and water piping systems." },
+  gasket: { title: "Gaskets Supplier India | Spiral Wound, Ring Joint, PTFE Gaskets", description: "Spiral wound, ring type joint, PTFE, insulation and cut gaskets for flanged piping systems from Maruti Steel Alloys, Mumbai." },
+  SheetAndPlate: { title: "Stainless Steel Sheets & Plates Stockist | Chequered & Perforated Sheets", description: "SS 304, 316, 310, 321, 904L, duplex & nickel alloy sheets and plates, chequered and perforated sheets in HR, CR, 2B, BA & No.8 finish. Stockist in Mumbai." },
+  CoilsAndStirps: { title: "Stainless Steel Coils & Strips Supplier | Slit Coils India", description: "Stainless steel coils, strips and slit coils as per ASTM A240 in 2B, BA, No.4 and mirror finish with mill test certificates. Supplier in Mumbai, India." },
+  dairyFetting: { title: "SS Dairy Fittings & Valves Supplier | TC, SMS, DIN Fittings Mumbai", description: "Hygienic SS 304 / 316L dairy & pharma fittings – TC clamps, SMS & DIN unions, bends, tees, spray balls, sight glasses, ball & butterfly valves. Supplier in Mumbai." },
+};

@@ -1,170 +1,91 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
+import emailjs from "@emailjs/browser";
 
-import { useAnimation, motion, AnimatePresence } from "framer-motion";
-import { useInView } from "react-intersection-observer";
-import emailjs from '@emailjs/browser';
-const ContactForm = ({heading}) => {
-    const controls = useAnimation();
-    const [ref, inView] = useInView();
-    useEffect(() => {
-      if (inView) {
-        controls.start("visible");
+const empty = { name: "", email: "", phoneNo: "", message: "" };
+
+/** Enquiry form (EmailJS – same service/template as before). */
+const ContactForm = ({ heading, compact = !heading }) => {
+  const [sending, setSending] = useState(false);
+  const [formValues, setFormValues] = useState(empty);
+  const [errors, setErrors] = useState({});
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormValues((v) => ({ ...v, [name]: value }));
+  };
+
+  const validate = () => {
+    const e = {};
+    if (!formValues.name.trim()) e.name = "Name is required";
+    if (!formValues.email.trim()) e.email = "Email is required";
+    if (!formValues.phoneNo.trim()) e.phoneNo = "Phone number is required";
+    if (!formValues.message.trim()) e.message = "Message is required";
+    setErrors(e);
+    return Object.keys(e).length === 0;
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    if (!validate()) return;
+    setSending(true);
+    emailjs.send("service_vrn7s1a", "template_0w32qnk", formValues, "ABenhngj8-8_hsN3K").then(
+      () => {
+        alert("Thank you! Your enquiry has been sent to Maruti Steel Alloys.");
+        setSending(false);
+        setFormValues(empty);
+      },
+      () => {
+        alert("Sorry, the message could not be sent. Please call or email us.");
+        setSending(false);
       }
-    }, [controls, inView]);
+    );
+  };
 
-    const squareVariants = {
-      visible: { opacity: 1, scale: 1, x: 0, transition: { duration: 1 } },
-      hidden: { opacity: 0, scale: 0.5, x: 100 },
-    };
-     const [sendMeassege, setSendMessage] = useState(true);
-   const [formValues, setFormValues] = useState({
-     name: "",
-     email: "",
-     phoneNo: "",
-     message: "",
-   });
-
-   const [errors, setErrors] = useState({});
-
-   const handleChange = (event) => {
-     const { name, value } = event.target;
-     setFormValues((prevValues) => ({
-       ...prevValues,
-       [name]: value,
-     }));
-   };
- const validateForm = () => {
-   const newErrors = {};
-   if (!formValues.name.trim()) {
-     newErrors.name = "Name is required";
-   }
-   if (!formValues.email.trim()) {
-     newErrors.email = "Email is required";
-   }
-   if (!formValues.phoneNo.trim()) {
-     newErrors.phoneNo = "Phone number is required";
-   }
-   if (!formValues.message.trim()) {
-     newErrors.message = "Message is required";
-   }
-
-   setErrors(newErrors);
-   return Object.keys(newErrors).length === 0; // Return true if there are no errors
- };
-     const handleSubmit = (event) => {
-       event.preventDefault();
-       const isValid = validateForm();
-
-       if (isValid) {
-         setSendMessage(false);
-    
-          emailjs.send('service_vrn7s1a', 'template_0w32qnk', formValues, 'ABenhngj8-8_hsN3K')
-          .then(response => {
-
-            alert('Sent Message Successfully to Maruti Steel alloys!', response)
-
-            setSendMessage(true)
-            setFormValues({
-             name: "",
-             email: "",
-             phoneNo: "",
-             message: "",
-           }) 
-          }, error => {
-
-            alert('FAILED...',error)
-          });
-       }
-     };
+  const err = (k) => (errors[k] ? <span className="mt-1 block text-[0.8rem] text-red-600">{errors[k]}</span> : null);
 
   return (
-    <div className="">
-      <div className="">
-        <motion.div
-          className="border-[1px] border-solid border-mainRed p-[7%] bg-[#ffffff65] rounded-md "
-          ref={ref}
-          animate={controls}
-          initial="hidden"
-          variants={squareVariants}
-        >
-          {heading ? (
-            <>
-              <h2 className="text-mainRed font-Roboto font-semibold text-[1.7rem] md:text-[2rem]">
-                You Have Question?
-              </h2>
-              <p className="text-[0.9rem] md:text-[1rem] text-slate-700 font-Roboto">
-                Contact us using the form below,and we'll be happy to assist
-                you.
-              </p>
-            </>
-          ) : null}
-
-          <div className="mt-5">
-            <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
-              <div className="">
-                <input
-                  type="text"
-                  className="h-[40px] border-[1px] border-solid border-mainRed w-full focus:outline-0 rounded pl-3 bg-transparent text-mainRed"
-                  placeholder="Your Name"
-                  name="name"
-                  value={formValues.name}
-                  onChange={handleChange}
-                />
-                {errors.name && (
-                  <span className="text-mainRed">{errors.name}</span>
-                )}
-              </div>
-              <div className="">
-                <input
-                  type="email"
-                  className="h-[40px] border-[1px] border-solid border-mainRed w-full focus:outline-0 rounded pl-3 bg-transparent text-mainRed"
-                  placeholder="Your Email"
-                  name="email"
-                  value={formValues.email}
-                  onChange={handleChange}
-                />
-                {errors.email && (
-                  <span className="text-red-500">{errors.email}</span>
-                )}
-              </div>
-              <div className="">
-                <input
-                  type="number"
-                  className="h-[40px] border-[1px] border-solid border-mainRed w-full focus:outline-0 rounded pl-3 bg-transparent text-mainRed"
-                  placeholder="Your Phone"
-                  name="phoneNo"
-                  value={formValues.phoneNo}
-                  onChange={handleChange}
-                />
-                {errors.phoneNo && (
-                  <span className="text-red-500">{errors.phoneNo}</span>
-                )}
-              </div>
-              <div className="">
-                <textarea
-                  className="h-[100px] border-[1px] border-solid border-mainRed w-full focus:outline-0 rounded pl-3 bg-transparent text-mainRed"
-                  placeholder="Your Message"
-                  name="message"
-                  value={formValues.message}
-                  onChange={handleChange}
-                />
-                {errors.message && (
-                  <span className="text-red-500">{errors.message}</span>
-                )}
-              </div>
-
-              <button
-                type="submit"
-                className="h-[40px] w-full bg-mainRed text-white rounded"
-              >
-                {sendMeassege ? "SEND MESSAGE" : "Sending..."}
-              </button>
-            </form>
-          </div>
-        </motion.div>
-      </div>
+    <div className={compact ? "" : "card p-6 md:p-8"}>
+      {heading ? (
+        <>
+          <h2 className="text-[1.5rem] md:text-[1.75rem] font-display font-bold text-slate-900">Send an Enquiry</h2>
+          <p className="mt-1 text-[0.95rem] text-slate-600">Share your size, grade and quantity – we usually reply the same day.</p>
+        </>
+      ) : null}
+      <form className={`grid gap-3 ${heading ? "mt-6" : ""}`} onSubmit={handleSubmit} noValidate>
+        <div className={compact ? "grid gap-3" : "grid sm:grid-cols-2 gap-3"}>
+          <label className="block">
+            <span className="sr-only">Your name</span>
+            <input type="text" className="input" placeholder="Your name" name="name" autoComplete="name" value={formValues.name} onChange={handleChange} />
+            {err("name")}
+          </label>
+          <label className="block">
+            <span className="sr-only">Phone number</span>
+            <input type="tel" className="input" placeholder="Phone number" name="phoneNo" autoComplete="tel" value={formValues.phoneNo} onChange={handleChange} />
+            {err("phoneNo")}
+          </label>
+        </div>
+        <label className="block">
+          <span className="sr-only">Email</span>
+          <input type="email" className="input" placeholder="Email address" name="email" autoComplete="email" value={formValues.email} onChange={handleChange} />
+          {err("email")}
+        </label>
+        <label className="block">
+          <span className="sr-only">Requirement</span>
+          <textarea
+            className="input h-[110px] py-2"
+            placeholder="Your requirement (product, size, grade, quantity)"
+            name="message"
+            value={formValues.message}
+            onChange={handleChange}
+          />
+          {err("message")}
+        </label>
+        <button type="submit" disabled={sending} className="btn-primary w-full disabled:opacity-60">
+          {sending ? "Sending…" : "Send Enquiry"}
+        </button>
+      </form>
     </div>
   );
-}
+};
 
-export default ContactForm
+export default ContactForm;

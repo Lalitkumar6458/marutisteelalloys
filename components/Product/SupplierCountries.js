@@ -10,8 +10,8 @@ const SupplierCountries = ({ name }) => {
       }
   return (
     <div className="mt-[40px] mb-[40px]">
-      <div className=" border-b border-gray-500">
-        <h3 className="text-[1.6rem] md:text-[2rem] font-Roboto font-semibold border-b-2 border-mainRed w-fit text-dark-cl">
+      <div className="border-b border-slate-200 pb-3">
+        <h3 className="text-[1.4rem] md:text-[1.7rem] font-display font-bold text-slate-900">
           Exporting {name} to Below Countries
         </h3>
       </div>

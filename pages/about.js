@@ -1,7 +1,6 @@
-import React, { useEffect } from "react";
+import React from "react";
 import img from "../public/Images/aboutImg.jpg"
 import PageHeading from '@/components/Base/PageHeading'
-import { websiteData } from '@/public/constantData'
 import aboutimg from "../public/Images/About/homeAbout.jpg"
 import bgImg from "../public/Images/About/bgImg.jpg"
 import Image from 'next/image'
@@ -9,12 +8,16 @@ import SectionHeading from '@/components/SmallComponents/SectionHeading'
 import Link from 'next/link'
 import {IoEye} from "react-icons/io5"
 import{FaEye} from "react-icons/fa"
-import {motion} from "framer-motion"
+import { websiteData, companyProfile, catalogImages } from "@/public/constantData";
+import Seo, { breadcrumbLd } from "@/components/Base/Seo";
+import Certifications from "@/components/Home/Certifications";
+import WhyChooseUs from "@/components/Home/WhyChooseUs";
+import CatalogueCTA from "@/components/Base/CatalogueCTA";
 const about = () => {
   const factSheet = [
     {
       heading: "Nature of Business",
-      value: "Wholesale Trader Company",
+      value: "Manufacturer, Stockist & Supplier",
     },
     {
       heading: "Company CEO",
@@ -52,6 +55,14 @@ const about = () => {
       heading: "Shipment Mode",
       value: "By Road",
     },
+    {
+      heading: "Certifications",
+      value: "ISO 9001:2015, ISO 14001:2015, ISO 45001:2015, PED, CE, MSME (Udyam)",
+    },
+    {
+      heading: "Test Certificates",
+      value: "EN 10204 3.1 / 3.2, Third Party Inspection (TPI)",
+    },
   ];
   const OfferData=[{
 
@@ -87,191 +98,139 @@ const about = () => {
     
     ]
 
-     useEffect(() => {
-       const sections = document.querySelectorAll(".animate-section");
 
-       const observer = new IntersectionObserver((entries) => {
-         entries.forEach((entry) => {
-           if (entry.isIntersecting) {
-             entry.target.classList.add("in-view");
-           } else {
-             entry.target.classList.remove("in-view");
-           }
-         });
-       });
-
-       sections.forEach((section) => {
-         observer.observe(section);
-       });
-
-       return () => {
-         observer.disconnect();
-       };
-     }, []);
   return (
     <div>
+      <Seo
+        path="/about"
+        title="About Us – ISO 9001:2015 Certified Steel Manufacturer"
+        description="Maruti Steel Alloys, Mumbai – ISO 9001, 14001, 45001, PED & CE certified manufacturer and stockist of pipes, fittings, flanges and nickel alloys since 2015. Authorised dealer of JSL, Jindal SAW, SAIL, Ratnamani, Outokumpu, POSCO and more."
+        image="/Images/catalog/team-meeting.webp"
+        jsonLd={breadcrumbLd([{ name: "Home", path: "/" }, { name: "About Us", path: "/about" }])}
+      />
       <PageHeading heading="About Us" img={img} bredcurm="about us" />
-      <div className="mt-[40px] mb-[40px] px-[5%]">
+      <div className="py-14 container-x">
         <SectionHeading heading={"Company Profile"} />
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="flex items-center mt-[20px] gap-5 md:gap-3 flex-wrap animate-section"
+        <div
+          className="flex items-start mt-[20px] gap-5 md:gap-4 flex-wrap lg:flex-nowrap"
         >
-          <div className="w-[100%] ">
-            <p className="text-[1.2rem]  md:text-[1.5rem] font-Roboto font-semibold text-blue-dark">
-              <span className="capitalize">{websiteData.name}</span> is a
-              premier stockist and supplier, specializing in a comprehensive
-              range of ferrous and non-ferrous metals.{" "}
+          <div className="w-[100%] lg:w-[60%]">
+            <h2 className="text-[1.2rem]  md:text-[1.5rem] font-Roboto font-semibold text-blue-dark">
+              <span className="capitalize">{websiteData.name}</span> – ISO
+              9001:2015 certified manufacturer, stockist &amp; supplier of
+              ferrous and non-ferrous metals since 2015.
+            </h2>
+            {[companyProfile.intro, companyProfile.fabrication, companyProfile.speciality, companyProfile.industries].map((t, i) => (
+              <p key={i} className="mt-3 text-[1rem] md:text-[1.05rem] font-poppins">{t}</p>
+            ))}
+            <p className="mt-3 text-[1rem] md:text-[1.05rem] font-poppins">
+              <strong>Stockist &amp; suppliers of:</strong> {companyProfile.stockistOf}
             </p>
- 
-            <div className="mt-2">
-              <p className="text-[1rem] md:text-[1.1rem] font-poppins font-medium">
-                {websiteData.name} stands as a rising industry leader in the
-                realm of Pipes, Tubes, Stainless Steel Pipes, Stainless Steel
-                Tubes, Pipe Fittings, Flanges, Socketweld Fittings, Screwed
-                Fittings, Fasteners, and Valves Stockists, as well as being
-                esteemed Suppliers in India
-              </p>
-            </div>
-            <div className="mt-2 ">
-              <p className="text-[1rem] md:text-[1.1rem] font-poppins font-medium">
-                Our commitment lies in supplying and stockpiling an array of
-                Ferrous and Non-Ferrous Metals, encompassing a diverse range of
-                materials like Stainless Steel, Carbon Steel, Mild Steel, and
-                more. Guided by a client-centric approach, we place paramount
-                importance on comprehending our clients' requisites, enabling us
-                to furnish them with impeccably tailored products that precisely
-                cater to their demands.
-              </p>
-            </div>
-            <div className="mt-2 ">
-              <p className="text-[1rem] md:text-[1.1rem] font-poppins font-medium">
-                Our ultimate mission revolves around delivering products of
-                unparalleled quality, promptly and with utmost precision. Our
-                quality assurance extends to our product manufacturing,
-                underscored by an unwavering adherence to 100% compliance with
-                rigorous international standards.
-              </p>
-            </div>
-            <div className="mt-2">
-              <p className="text-[1rem] md:text-[1.1rem] font-poppins font-medium">
-                We are steadfast in our pledge to ensure the exceptional quality
-                of our products, a commitment that remains unwavering through
-                our unwavering compliance with international standards.
-              </p>
-            </div>
           </div>
-        </motion.div>
+          <div className="w-[100%] lg:w-[38%] grid gap-3">
+            <Image
+              src={catalogImages.productRange}
+              alt="Range of pipes, fittings, flanges and valves supplied by Maruti Steel Alloys"
+              width={541}
+              height={304}
+              className="w-full h-auto rounded-md border p-1"
+            />
+            <Image
+              src={catalogImages.pipesForging}
+              alt="Stainless steel pipes and hot forging of fittings"
+              width={604}
+              height={558}
+              className="w-full h-auto rounded-md border p-1"
+            />
+          </div>
+        </div>
 
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-[40px] items-center">
+          <div>
+            <h2 className="text-[1.6rem] md:text-[2rem] font-Roboto font-semibold text-dark-cl">What We Do</h2>
+            <p className="mt-2 font-poppins">{companyProfile.whatWeDo}</p>
+            <p className="mt-3 font-Oswald text-[1.3rem] text-pink uppercase">&ldquo;{companyProfile.motto}&rdquo;</p>
+            <h2 className="mt-6 text-[1.6rem] md:text-[2rem] font-Roboto font-semibold text-dark-cl">Our Aims &amp; Goals</h2>
+            <p className="mt-2 font-poppins">{companyProfile.aims}</p>
+          </div>
+          <Image
+            src={catalogImages.team}
+            alt="Maruti Steel Alloys quality and planning team"
+            width={723}
+            height={468}
+            className="w-full h-auto rounded-xl"
+          />
+        </div>
         <div className="">
           <div className="flex items-center justify-center flex-col gap-7 mt-[40px]">
-            <SectionHeading heading={"fectSheet"} />
-            <motion.table
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.8, delay: 0.26}}
-              className="border-[1px] border-solid border-dark-cl border-collapse w-full animate-section"
+            <SectionHeading heading={"Fact Sheet"} />
+            <table
+              className="border-[1px] border-solid border-slate-200 border-collapse w-full animate-section"
             >
               <tbody>
                 {factSheet.map((item) => {
                   return (
-                    <tr>
-                      <td className="border-[1px] border-solid border-dark-cl text-[1.2rem] p-2 font-Roboto font-semibold">
+                    <tr key={item.heading}>
+                      <th scope="row" className="border-[1px] border-solid border-slate-200 text-[1rem] md:text-[1.1rem] p-2 font-Roboto font-semibold text-left w-[40%]">
                         {item.heading}
-                      </td>
-                      <td className="border-[1px] border-solid border-dark-cl text-[1.2rem] p-2 font-poppins font-medium">
+                      </th>
+                      <td className="border-[1px] border-solid border-slate-200 text-[1rem] md:text-[1.1rem] p-2 font-poppins">
                         {item.value}
                       </td>
                     </tr>
                   );
                 })}
               </tbody>
-            </motion.table>
+            </table>
           </div>
         </div>
       </div>
-      <div className=" relative w-full  mb-[40px] py-8">
-        <Image
-          className="w-full h-full absolute left-0 top-0 right-0"
-          src={bgImg}
-          alt=""
-          width={1000}
-          height={600}
-        />
-        <div className=" relative z-50 px-[5%]">
-          <SectionHeading heading={"Why Choose Us"} />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mt-[40px] gap-5 h-full place-items-center">
-            {OfferData.map((item) => {
-              return (
-                <div
-                  className="shadow  p-3 flex items-center flex-col justify-center gap-3 border border-mainRed bg-[#ffffff65]"
-                  key={item.id}
-                >
-                  <div className="bg-mainRed w-[50px] h-[50px] flex items-center justify-center rounded relative z-10 ">
-                    <Image
-                      src={item.icon}
-                      alt=""
-                      className="w-[30px] h-[30px]"
-                      width={40}
-                      height={40}
-                    />
-                  </div>
-
-                  <h2 className="text-xl font-semibold text-dark-cl">
-                    {item.heading}
-                  </h2>
-                  <p className="text-gray-600 text-center text-[0.9rem] font-Roboto md:h-[120px] text-ellipsis overflow-hidden">
-                    {item.text}
-                  </p>
-                  <div className="absolute bottom-0 left-0 w-full h-0 rounded bg-dark-cl group-hover:w-full  group-hover:h-full  transition-all duration-700"></div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-      <div className="mb-[40px] px-[5%]">
-        <SectionHeading heading={"Our Certificate"} />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-5">
-          <div className="border p-1 overflow-hidden rounded-md relative">
+      <WhyChooseUs />
+      <Certifications />
+      <div className="py-14 container-x">
+        <SectionHeading text="Documents" heading={"Our Certificates"} />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8 max-w-3xl mx-auto">
+          <div className="card p-2 overflow-hidden relative">
             <Link
               className=" absolute top-[20px] right-[10px] z-50 text-[14px]"
               href="/Images/Certificate/img.jpg"
+              target="_blank"
+              aria-label="View ISO certificate"
             >
-              <span className="  absolute top-[10px] right-[10px] text-[25px] h-[40px] w-[40px] bg-dark-cl  rounded-full text-white  flex items-center justify-center">
+              <span className="  absolute top-[10px] right-[10px] text-[25px] h-[40px] w-[40px] bg-brand rounded-full text-white  flex items-center justify-center">
                 <FaEye className=" " />
               </span>
             </Link>
             <Image
-              className="hover:scale-110 transition-all duration-700 ease-in-out"
+              className="w-full h-auto rounded-lg"
               src={require("../public/Images/Certificate/img.jpg")}
-              alt=""
+              alt="Maruti Steel Alloys ISO 9001:2015 certificate"
               width={600}
               height={700}
             />
           </div>
-          <div className="border p-1 overflow-hidden rounded-md relative">
+          <div className="card p-2 overflow-hidden relative">
             <Link
               className=" absolute top-[20px] right-[10px] z-50 text-[14px]"
               href="/Images/Certificate/img2.jpg"
+              target="_blank"
+              aria-label="View Udyam certificate"
             >
-              <span className="  absolute top-[10px] right-[10px] text-[25px] h-[40px] w-[40px] bg-dark-cl  rounded-full text-white  flex items-center justify-center">
+              <span className="  absolute top-[10px] right-[10px] text-[25px] h-[40px] w-[40px] bg-brand rounded-full text-white  flex items-center justify-center">
                 <FaEye className=" " />
               </span>
             </Link>
             <Image
-              className="hover:scale-110 transition-all duration-700 ease-in-out"
+              className="w-full h-auto rounded-lg"
               src={require("../public/Images/Certificate/img2.jpg")}
-              alt=""
+              alt="Maruti Steel Alloys Udyam (MSME) registration certificate"
               width={600}
               height={700}
             />
           </div>
         </div>
       </div>
+      <CatalogueCTA compact />
     </div>
   );
 }

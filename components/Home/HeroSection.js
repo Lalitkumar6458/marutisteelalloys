@@ -1,166 +1,96 @@
-import React,{useState} from 'react'
-import { Carousel } from 'antd';
-import Image from 'next/image';
-import Bottons from '../SmallComponents/Bottons';
-import Link from 'next/link';
-import { motion, AnimatePresence } from "framer-motion";
-const HeroSection = () => {
-    const [activeSlide, setActiveSlide] = useState(0);
+import React from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { FiArrowRight, FiCheckCircle, FiDownload } from "react-icons/fi";
+import { CATALOGUE_PDF, catalogImages } from "@/public/constantData";
+import heroBg from "../../public/Images/HomeImg/pipeimg.jpg";
 
-  const onChange = (currentSlide) => {
-    setActiveSlide(currentSlide);
-  };
-  const slideVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        staggerChildren: 0.3, // Adjust the stagger duration
-      },
-    },
-  };
+const stats = [
+  { value: "15–3000 NB", label: "Fittings & flanges" },
+  { value: "72\" NB", label: "Max flange size" },
+  { value: "3.1 / 3.2", label: "EN 10204 certificates" },
+  { value: "Since 2015", label: "Mumbai, India" },
+];
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0 },
-  };
-    const itemTransition = {
-      heading: { delay: 0, duration: 0.8, ease: "easeOut" },
-      text: { delay: 0.5, duration: 0.8, ease: "easeOut" },
-      button: { delay: 1, duration: 0.8, ease: "easeOut" },
-    };
-    const slideData=[
-        {
-            id:1,
-            text:<span>Prime Pipe Fittings Provider <br className='hidden md:block'/> in India</span>,
-            desc:<span>Your Foremost Source for Comprehensive Pipe Fittings Inventory and  Supply Across India </span>,
-            img:require("../../public/Images/HomeImg/pipefitting.jpg"),
-            
-        },
-        
-        {
-            id:2,
-            text:<span>Leading Flanges Supplier <br className='hidden md:block'/> in India</span>,
-            desc:"Pioneering the market, we stand as the foremost supplier of flanges in India. Our commitment to quality and reliability sets us apart",
-            img:require("../../public/Images/HomeImg/flangeImg.jpg"),
-            
-    
-        },
-        {
-            id:3,
-            text:<span>Foremost Pipe Suppliers <br className='hidden md:block'/> in India</span>,
-            desc:"Your trusted source for high-quality pipes, delivering excellence in supply and service across India.",
-            img:require("../../public/Images/HomeImg/pipeimg.jpg"),
-            
-    
-        },
-        
-        {
-            id:4,
-            text:<span>Reliable Fasteners Supplier for <br className='hidden md:block'/> Your Every Need</span>,
-            desc:"As a trusted fasteners supplier, we offer a comprehensive range of top-quality fastening solutions to meet your diverse requirements with precision and excellence.",
-            img:require("../../public/Images/HomeImg/Fasteners.jpg"),
-            
-    
-        },
-        {
-            id:5,
-            text:<span>Your Trusted Source for Dairy &<br className='hidden md:block'/> Pharma Fittings</span>,
-            desc:"We specialize in providing high-quality and hygienic dairy and pharma fittings, ensuring safety and precision for critical industries.",
-            img:require("../../public/Images/ProductMain/stainlesssteel/bgimg.webp"),
-            
-    
-        }
-        // {
-        //     id:6,
-        //     text:<span>Unparalleled Stainless Steel Raw <br className='hidden md:block'/> Material Supplier</span>,
-        //     desc:"Experience a comprehensive range of top-tier stainless steel raw materials, including tubes, pipes, rods, flats, and more. Elevate your projects with our premium-grade materials, known for their durability and versatility.",
-        //     img:require("../../public/Images/HomeImg/buttweld-fittings.jpg"),
-          
-    
-        // },
-    
-    ]
-      const handleBeforeChange = (currentSlide) => {
-        setActiveSlide(currentSlide);
-      };
-      const fadeInUp = {
-        initial: { opacity: 0, y: 30 },
-        animate: { opacity: 1, y: 0 },
-      };
-  return (
-    <div className="h-[calc(100vh-110px)] w-full">
-      <Carousel
-        afterChange={onChange}
-        beforeChange={handleBeforeChange}
-        effect="scrollx"
-        autoplay={true}
-        autoplaySpeed={5000}
-      >
-        {slideData.map((item, index) => {
-          return (
-            <div className="h-[calc(100vh-110px)] w-full bg-dark-cl relative flex items-center justify-center px-[5%]" key={index}>
-              <div className=" w-full left-0 right-0 top-0 absolute h-full">
-                <Image
-                  className="h-full w-full object-cover"
-                  src={item.img}
-                  alt={item.text}
-                  width={1000}
-                  height={700}
-                />
-                <div className=" w-full h-full  left-0 right-0 top-0 absolute bg-[#0c134f13] z-50 "></div>
-              </div>
-              <AnimatePresence mode="wait">
-                {index === activeSlide && (
-                  <motion.div
-                    initial="hidden"
-                    animate="visible"
-                    variants={slideVariants}
-                    transition={{ duration: 1.5 }}
-                    className="z-50 h-[calc(100vh-110px)] relative w-full flex items-start justify-center flex-col"
-                  >
-                    <motion.h1
-                      transition={itemTransition.heading}
-                      variants={itemVariants}
-                      className="text-[2rem] mb-3 md:mb-0 md:text-[3rem] lg:text-[3.6rem] text-white font-Oswald font-medium "
-                      style={{ textShadow: "3px 3px 6px black" }}
-                    >
-                      {item.text}
-                    </motion.h1>
-                    <motion.p
-                      transition={itemTransition.text}
-                      variants={itemVariants}
-                      className="w-[95%] mt-3 md:mt-0 md:w-[80%]  lg:w-[50%] text-left text-white text-[1rem] md:text-[1.2rem] border-l-2 border-dark-cl pl-5 font-Roboto font-medium"
-                      style={{ textShadow: "3px 3px 6px black" }}
-                    >
-                      {item.desc}
-                    </motion.p>
-                    <motion.div
-                      transition={itemTransition.button}
-                      variants={itemVariants}
-                      className="mt-7 md:mt-5 flex gap-3"
-                    >
-                      <Link href="/product">
-                        <button className="bg-dark-cl text-white h-[50px] px-4 rounded font-poppins font-medium">
-                          Know More
-                        </button>
-                      </Link>
-                      <Link href="/contact">
-                        <button className="text-dark-cl bg-white h-[50px] px-4 border border-dark-cl  rounded font-poppins font-medium">
-                          Inquiry Now
-                        </button>
-                      </Link>
-                    </motion.div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          );
-        })}
-      </Carousel>
+const points = [
+  "SS, CS, Alloy Steel, Duplex & Nickel Alloys",
+  "Third-party inspection on request",
+  "Fabrication as per your drawing",
+];
+
+const HeroSection = () => (
+  <section className="relative isolate overflow-hidden bg-navy">
+    <Image
+      src={heroBg}
+      alt=""
+      aria-hidden="true"
+      fill
+      priority
+      sizes="100vw"
+      className="-z-10 object-cover opacity-25"
+    />
+    <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy via-navy/95 to-navy/60" />
+
+    <div className="container-x grid lg:grid-cols-2 gap-10 items-center py-14 md:py-20">
+      <div>
+        <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[0.8rem] text-slate-200">
+          <span className="h-2 w-2 rounded-full bg-accent" /> ISO 9001:2015 Certified Company
+        </p>
+        <h2 className="mt-5 font-display font-extrabold text-white text-[2.2rem] leading-[1.1] md:text-[3.2rem]">
+          Pipes, Fittings &amp; Flanges
+          <span className="block text-accent">Manufacturer &amp; Stockist</span>
+        </h2>
+        <p className="mt-5 max-w-xl text-[1.05rem] text-slate-300">
+          Stainless steel, carbon steel, alloy steel, duplex and nickel alloy pipes, tubes, buttweld &amp; forged
+          fittings, flanges, sheets and fasteners – supplied from Mumbai with full test certification.
+        </p>
+        <ul className="mt-6 grid gap-2">
+          {points.map((p) => (
+            <li key={p} className="flex items-center gap-2 text-slate-200">
+              <FiCheckCircle className="text-accent shrink-0" /> {p}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link href="/contact" className="btn-light">
+            Get a Quote <FiArrowRight />
+          </Link>
+          <a href={CATALOGUE_PDF} download="Maruti-Steel-Alloys-Catalogue.pdf" className="btn border border-white/30 text-white hover:bg-white/10">
+            <FiDownload /> Download Catalogue
+          </a>
+        </div>
+      </div>
+
+      <div className="hidden lg:block">
+        <div className="rounded-2xl bg-white p-6 shadow-2xl">
+          <Image
+            src={catalogImages.productRange}
+            alt="Pipes, fittings, flanges and valves supplied by Maruti Steel Alloys"
+            width={541}
+            height={304}
+            className="w-full h-auto"
+            priority
+          />
+          <div className="mt-4 grid grid-cols-3 gap-3 text-center text-[0.8rem] font-medium text-slate-600">
+            <Link href="/product/pipe" className="rounded-lg bg-slate-50 py-2 hover:text-brand">Pipes &amp; Tubes</Link>
+            <Link href="/product/pipeFettings" className="rounded-lg bg-slate-50 py-2 hover:text-brand">Fittings</Link>
+            <Link href="/product/flanges" className="rounded-lg bg-slate-50 py-2 hover:text-brand">Flanges</Link>
+          </div>
+        </div>
+      </div>
     </div>
-  );
-}
 
-export default HeroSection
+    <div className="border-t border-white/10 bg-navy/60">
+      <dl className="container-x grid grid-cols-2 md:grid-cols-4 divide-x divide-white/10">
+        {stats.map((s) => (
+          <div key={s.label} className="px-4 py-5 text-center">
+            <dt className="text-[0.8rem] text-slate-400">{s.label}</dt>
+            <dd className="font-display text-[1.3rem] md:text-[1.5rem] font-bold text-white">{s.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+);
+
+export default HeroSection;

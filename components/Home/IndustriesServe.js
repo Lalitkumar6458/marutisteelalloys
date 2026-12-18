@@ -1,106 +1,43 @@
-import React, { useEffect } from "react";
-import { useAnimation, motion, AnimatePresence } from "framer-motion";
-import { useInView } from "react-intersection-observer";
-import SectionHeading from "../SmallComponents/SectionHeading";
-
 import Image from "next/image";
+import SectionHeading from "../SmallComponents/SectionHeading";
+import { applicationIndustries, companyProfile, catalogImages } from "@/public/constantData";
 
-const IndustriesServe = () => {
-    const [ref, inView] = useInView();
-    const [ref1, inView1] = useInView();
-    const [ref2, inView2] = useInView();
-    const [ref3, inView3] = useInView();
-    const [ref4, inView4] = useInView();
-    const [ref5, inView5] = useInView();
-  const Data = [
-    {
-      id: 1,
-      heading: "Automobile Industries",
-      ref: ref,
-      img: require("../../public/Images/industries/img7.jpg"),
-    },
-    {
-      id: 2,
-      heading: "Petrochemical Industries",
-      ref: ref1,
-      img: require("../../public/Images/industries/img4.jpeg"),
-    },
-    {
-      id: 3,
-      heading: "Chemical Industries",
-      ref: ref2,
-      img: require("../../public/Images/industries/img6.jpg"),
-    },
-    {
-      id: 4,
-      heading: "Oil & Gas Industries",
-      ref: ref3,
-      img: require("../../public/Images/industries/img3.jpg"),
-    },
-    {
-      id: 5,
-      heading: "Construction and Architecture",
-      ref: ref4,
-      img: require("../../public/Images/industries/img1.jpg"),
-    },
-    {
-      id: 6,
-      heading: "Fertilizer Industries",
-      ref: ref5,
-      img: require("../../public/Images/industries/img2.jpg"),
-    },
-  ];
-  const controls = useAnimation();
+const Data = [
+  { heading: "Automobile Industries", img: require("../../public/Images/industries/img7.jpg") },
+  { heading: "Petrochemical Industries", img: require("../../public/Images/industries/img4.jpeg") },
+  { heading: "Chemical Industries", img: require("../../public/Images/industries/img6.jpg") },
+  { heading: "Oil & Gas Industries", img: require("../../public/Images/industries/img3.jpg") },
+  { heading: "Construction and Architecture", img: require("../../public/Images/industries/img1.jpg") },
+  { heading: "Fertilizer Industries", img: require("../../public/Images/industries/img2.jpg") },
+];
 
+const IndustriesServe = () => (
+  <section className="py-16 md:py-20">
+    <div className="container-x">
+      <SectionHeading text="Applications" heading="Industries We Serve" sub={companyProfile.industries} />
+      <ul className="mt-10 grid grid-cols-2 lg:grid-cols-3 gap-4">
+        {Data.map((item) => (
+          <li key={item.heading} className="group relative overflow-hidden rounded-xl aspect-[4/3]">
+            <Image src={item.img} alt={item.heading} fill sizes="(max-width:1024px) 50vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/20 to-transparent" />
+            <h3 className="absolute bottom-0 left-0 right-0 p-4 text-white text-[1rem] md:text-[1.15rem] font-display font-semibold">{item.heading}</h3>
+          </li>
+        ))}
+      </ul>
 
-useEffect(() => {
-  if (inView || inView1 || inView2 || inView3 || inView4 || inView5) {
-    controls.start("visible");
-  }
-}, [controls, inView, inView1, inView2, inView3, inView4, inView5]);
-
-  const squareVariants = {
-    visible: { opacity: 1, scale: 1, x: 0, transition: { duration: 1 } },
-    hidden: { opacity: 0, scale: 0.5, x: 100 },
-  };
-  
-  return (
-    <div className="mt-[50px] mb-[40px] px-[5%]">
-      <SectionHeading text={"Applications"} heading={"Industries We Serve"} />
-
-      <div
-        className=" grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 mt-[40px]"
-      >
-        {Data.map((item,index) => {
-          return (
-            <motion.div
-            key={index}
-              ref={item.ref}
-              animate={controls}
-          initial="hidden"
-              variants={squareVariants}
-              className="h-[300px] w-full shadow-boxshadow rounded-md"
-            >
-              <div className="w-full h-[80%] p-1 border rounded-md overflow-hidden">
-                <Image
-                  className="w-full h-full rounded-md hover:scale-110 transition-all duration-700 ease-in-out"
-                  src={item.img}
-                  alt={item.heading}
-                  width={500}
-                  height={400}
-                />
-              </div>
-              <div className="h-[20%] flex items-center justify-center">
-                <h4 className="text-[1.4rem] font-Oswald font-medium text-dark-cl">
-                  {item.heading}
-                </h4>
-              </div>
-            </motion.div>
-          );
-        })}
+      <div className="mt-12 grid lg:grid-cols-2 gap-8 items-center">
+        <Image src={catalogImages.application} alt="Application industries served by Maruti Steel Alloys" width={1200} height={585} className="w-full h-auto rounded-xl" />
+        <ul className="grid grid-cols-2 gap-2">
+          {applicationIndustries.map((name) => (
+            <li key={name} className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-[0.9rem] font-medium text-slate-700">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+              {name}
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
-  );
-};
+  </section>
+);
 
 export default IndustriesServe;

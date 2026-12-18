@@ -1,115 +1,61 @@
-import { websiteData } from '@/public/constantData'
-import Image from 'next/image'
-import React, { useEffect } from "react";
-import { useAnimation, motion } from "framer-motion";
-import { useInView } from "react-intersection-observer"
-import aboutImg from "../../public/Images/About/homeAbout.jpg"
-import Link from 'next/link'
-const AboutHome = () => {
-const controls = useAnimation();
-const [ref, inView] = useInView();
-const [ref1, inView1] = useInView();
+import Image from "next/image";
+import Link from "next/link";
+import { FiArrowRight, FiCheck } from "react-icons/fi";
+import { websiteData, companyProfile } from "@/public/constantData";
+import aboutImg from "../../public/Images/About/homeAbout.jpg";
 
-useEffect(() => {
-  if (inView || inView1) {
-    controls.start("visible");
-  }
-}, [controls, inView, inView1]);
-  // useEffect(() => {
-  //   controls.start({ opacity: 1, y: 0 });
-  // }, [controls]);
-const squareVariants = {
-  visible: { opacity: 1, scale:1, x:0,transition: { duration: 1 } },
-  hidden: { opacity: 0, scale:0.5, x: 100 }
-};
-const headingAni = {
-  visible: { opacity: 1, y:0, transition: { duration: 1 } },
-  hidden: { opacity: 0,y:20 },
-};
-const textAni = {
-  visible: { opacity: 1, x: 0, transition: { duration: 1 } },
-  hidden: { opacity: 0, x: -100 },
-};
-  return (
-    <div className="w-full pt-[20px] px-[5%] ">
-      <motion.div
-        ref={ref1}
-        animate={controls}
-        initial="hidden"
-        variants={headingAni}
-        className="text-center"
-      >
-        <h4 className="text-[1.2rem] text-mainRed font-Roboto font-medium">
-          WELCOME TO
-        </h4>
-        <h5 className="text-[2rem] font-Oswald font-semibold text-dark-cl">
-          {websiteData.name}
-        </h5>
-        <div className="w-[70px] h-1 bg-mainRed rounded mt-2 mx-auto"></div>
-      </motion.div>
+const highlights = [
+  "15 NB to 3000 NB fittings & flanges",
+  "EN 10204 3.1 / 3.2 certificates",
+  "Third Party Inspection (TPI)",
+  "Fabrication as per drawing",
+];
 
-      <div className="flex items-center mt-[20px] gap-5 md:gap-3 flex-wrap">
-        <motion.div
-          ref={ref}
-          animate={controls}
-          initial="hidden"
-          variants={textAni}
-          className="w-[100%] md:w-[58%]"
-        >
-          <h4 className="text-[1rem] md:text-[1.3rem] text-dark-cl font-poppins font-medium">
-            ABOUT US
-          </h4>
-          <p className="text-[1.2rem]  md:text-[1.5rem] font-Roboto font-semibold text-blue-dark">
-            <span className="capitalize">{websiteData.name}</span> is a premier
-            stockist and supplier, specializing in a comprehensive range of
-            ferrous and non-ferrous metals.{" "}
-          </p>  
-
-          <div className="mt-4 border-l-2 border-dark-pink pl-4">
-            <p className="text-[1rem] md:text-[1.1rem] font-poppins font-medium">
-              {websiteData.name} is a rising industry frontrunner, excelling in
-              Pipes, Tubes, Stainless Steel Pipes, Stainless Steel Tubes, Pipe
-              Fittings, Flanges, Socketweld Fittings, Screwed Fittings,
-              Fasteners, and Valves supply across India.
-            </p>
-          </div>
-          <div className="mt-4 border-l-2 border-dark-pink pl-4">
-            <p className="text-[1rem] md:text-[1.1rem] font-poppins font-medium">
-              Diverse in materials like Stainless Steel, Carbon Steel, Mild
-              Steel, we supply and stock various Ferrous and Non-Ferrous Metals.
-              Our prime focus is collaborating with clients to comprehend their
-              requirements, delivering quality products tailored to their needs.
-            </p>
-          </div>
-          <div className="text-center md:text-left">
-            <Link href="/about">
-              <button className="relative inline-flex items-center justify-start px-6 py-3 border-[1px] border-solid border-mainRed overflow-hidden font-medium transition-all bg-white rounded hover:bg-white group mt-4">
-                <span className="w-48 h-48 rounded rotate-[-40deg] bg-mainRed  absolute bottom-0 left-0 -translate-x-full ease-out duration-500 transition-all translate-y-full mb-9 ml-9 group-hover:ml-0 group-hover:mb-32 group-hover:translate-x-0"></span>
-                <span className="relative w-full text-left text-black transition-colors duration-300 ease-in-out group-hover:text-white">
-                  Read More..
-                </span>
-              </button>
-            </Link>
-          </div>
-        </motion.div>
-        <motion.div
-          ref={ref}
-          animate={controls}
-          initial="hidden"
-          variants={squareVariants}
-          className="w-[100%] md:w-[40%] overflow-hidden square "
-        >
+const AboutHome = () => (
+  <section className="py-16 md:py-20">
+    <div className="container-x grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+      <div className="relative">
+        <div className="overflow-hidden rounded-2xl shadow-boxshadow">
           <Image
-            className="w-full h-full border p-1 hover:scale-105 transition-all duration-700 rounded"
             src={aboutImg}
-            alt=""
-            width={600}
-            height={400}
+            alt="Maruti Steel Alloys stainless steel pipes, fittings and flanges"
+            width={700}
+            height={500}
+            className="w-full h-full object-cover aspect-[4/3]"
           />
-        </motion.div>
+        </div>
+        <div className="absolute -bottom-6 right-4 md:right-8 card px-5 py-4">
+          <p className="font-display text-[1.8rem] font-bold text-brand leading-none">ISO</p>
+          <p className="text-[0.8rem] text-slate-600 mt-1">9001 · 14001 · 45001</p>
+        </div>
+      </div>
+
+      <div>
+        <p className="eyebrow">About Us</p>
+        <h1 className="mt-2 text-[1.9rem] md:text-[2.4rem] font-display font-bold leading-tight text-slate-900">
+          {websiteData.name}
+          <span className="block text-[1.05rem] md:text-[1.15rem] font-sans font-medium text-slate-500 mt-2">
+            Pipes, Tubes, Fittings &amp; Flanges Manufacturer, Stockist &amp; Supplier in Mumbai, India
+          </span>
+        </h1>
+        <p className="mt-5 text-slate-600 leading-relaxed">{companyProfile.intro}</p>
+        <p className="mt-3 text-slate-600 leading-relaxed">{companyProfile.speciality}</p>
+        <ul className="mt-6 grid sm:grid-cols-2 gap-3">
+          {highlights.map((t) => (
+            <li key={t} className="flex items-start gap-2 text-[0.95rem] text-slate-700">
+              <span className="mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded-full bg-accent/15 text-brand">
+                <FiCheck className="text-[0.8rem]" />
+              </span>
+              {t}
+            </li>
+          ))}
+        </ul>
+        <Link href="/about" className="btn-primary mt-8">
+          More About Us <FiArrowRight />
+        </Link>
       </div>
     </div>
-  );
-}
+  </section>
+);
 
-export default AboutHome
+export default AboutHome;

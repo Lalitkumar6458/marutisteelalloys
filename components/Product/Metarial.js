@@ -5,7 +5,6 @@ import SupplierCities from './SupplierCities'
 import SupplierCountries from './SupplierCountries'
 const Metarial = ({index,heading}) => {
     const data=SpecialAlloysgrade[index]
-    console.log("data",data)
     const chunkedCities = [];
 const chunkedproducts=[]
     // Split the listData into chunks of size 6

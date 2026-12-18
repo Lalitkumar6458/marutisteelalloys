@@ -1,227 +1,63 @@
-import Link from 'next/link'
-import React from 'react'
-import { MdDoubleArrow, MdOutlineMailOutline } from "react-icons/md";
-import { useRouter } from "next/router";
-import ContactForm from '../Base/ContactForm';
-import { websiteData } from '@/public/constantData';
-import {LiaPhoneVolumeSolid} from "react-icons/lia"
+import Link from "next/link";
+import React from "react";
+import { FiChevronRight, FiPhone, FiMail, FiMapPin } from "react-icons/fi";
+import ContactForm from "../Base/ContactForm";
+import { websiteData } from "@/public/constantData";
+import { NAV } from "../Base/Header";
+
+const products = NAV.find((n) => n.name === "Products").submenu;
+const materials = NAV.find((n) => n.name === "Materials").submenu;
+
+const LinkList = ({ title, items, pathname }) => (
+  <div className="card p-4">
+    <h2 className="px-2 text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-slate-500">{title}</h2>
+    <ul className="mt-2">
+      {items.map((item) => {
+        const active = pathname === item.link;
+        return (
+          <li key={item.link}>
+            <Link
+              href={item.link}
+              className={`flex items-center justify-between rounded-md px-2 py-2 text-[0.93rem] ${
+                active ? "bg-brand text-white" : "text-slate-700 hover:bg-slate-50 hover:text-brand"
+              }`}
+            >
+              {item.name}
+              <FiChevronRight className={active ? "" : "opacity-40"} />
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+);
+
 const RigthSideBox = ({ pathname }) => {
-  const router = useRouter();
-  const currentPathname = router.pathname;
-  console.log(pathname, "currentPathname");
-  const product = [
-    {
-      name: "Pipe",
-      link: "/product/pipe",
-    },
-    {
-      name: "Tubes",
-      link: "/product/tubes",
-    },
-    {
-      name: "Pipe Fittings",
-      link: "/product/pipeFettings",
-    },
-    {
-      name: "Flanges",
-      link: "/product/flanges",
-    },
-    {
-name:"Dairy Fittings",
-link:"/product/dairyFetting"
-    },
-    {
-      name: "Fasteners",
-      link: "/product/fasteners",
-    },
-    {
-      name: "Sheet & Plate",
-      link: "/product/SheetAndPlate",
-    },
-    {
-      name: "COILS & STIRPS",
-      link: "/product/CoilsAndStirps",
-    },
-    {
-      name: "Valves",
-      link: "/product/valves",
-    },
-    {
-      name: "Gasket",
-      link: "/product/gasket",
-    },
-  ];
-  const Material = [
-    {
-      name: "Stainless Steel",
-      link: "/material/StainlessSteel",
-    },
-    {
-      name: "Carbon Steel",
-      link: "/material/CarbonSteel",
-    },
-    {
-      name: "Inconel Alloys",
-      link: "/material/alloys/InconelAlloys",
-    },
-    {
-      name: "Monel Alloys",
-      link: "/material/alloys/MonelAlloys",
-    },
-    {
-      name: "Hastelloy",
-      link: "/material/alloys/Hastelloy",
-    },
-    {
-      name: "Duplex Alloys",
-      link: "/material/alloys/DuplexAlloys",
-    },
-    {
-      name: "Super Duplex Alloys",
-      link: "/material/alloys/SuperDuplexAlloys",
-    },
-    {
-      name: "Cupro Nickel Alloys",
-      link: "/material/alloys/CuproNickelAlloys",
-    },
-    {
-      name: "SMO 254",
-      link: "/material/alloys/SMO254",
-    },
-    {
-      name: "Alloy 20",
-      link: "/material/alloys/Alloy20",
-    },
-    {
-      name: "Titanium",
-      link: "/material/alloys/Titanium",
-    },
-  ];
-
+  const c = websiteData.contactInfo;
   return (
-    <div className="px-3 py-2">
-      <div className="">
-        <div className="border-b">
-          <h2 className="w-fit text-[1.6rem] font-exo font-medium border-b-[2px] border-mainRed">
-            Our Products
-          </h2>
-        </div>
-        <div className="mt-4">
-          {product.map((item) => {
-            return (
-              <Link href={item.link} key={item.name}>
-                <div
-                  className={`w-full h-[50px]  border-l-[3px] ${
-                    pathname == item.link
-                      ? "bg-dark-cl text-white"
-                      : "bg-[#f6f6f6]"
-                  } border-dark-cl rounded-md flex items-center justify-between px-3 text-[1.2rem] font-Oswald mb-2 hover:bg-dark-cl hover:text-white transition-all duration-300 ease-in-out
-                  `}
-                >
-                  <h3>{item.name}</h3>
-                  <MdDoubleArrow />
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </div>
-
-      <div className="mt-5">
-        <div className="border-b">
-          <h2 className="w-fit text-[1.6rem] font-exo font-medium border-b-[2px] border-mainRed">
-            Material
-          </h2>
-        </div>
-        <div className="mt-4">
-          {Material.map((item) => {
-            return (
-              <Link href={item.link} key={item.name}>
-                <div
-                  className={`w-full h-[50px]  border-l-[3px] ${
-                    pathname == item.link
-                      ? "bg-dark-cl text-white"
-                      : "bg-[#f6f6f6]"
-                  } border-dark-cl rounded-md flex items-center justify-between px-3 text-[1.2rem] font-Oswald mb-2 hover:bg-dark-cl hover:text-white transition-all duration-300 ease-in-out
-                  `}
-                >
-                  <h3>{item.name}</h3>
-                  <MdDoubleArrow />
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </div>
-
-      <div className="mt-5">
-        <div className="border-b">
-          <h2 className="w-fit text-[1.6rem] font-exo font-medium border-b-[2px] border-mainRed">
-            Get A Quote
-          </h2>
-        </div>
-
-        <div className="mt-5">
+    <div className="grid gap-5">
+      <div className="card p-5 bg-navy border-navy text-white">
+        <h2 className="text-[1.15rem] font-display font-bold text-white">Get a Quote</h2>
+        <p className="mt-1 text-[0.85rem] text-slate-300">Send size, grade &amp; quantity.</p>
+        <div className="mt-4 [&_.input]:bg-white">
           <ContactForm />
         </div>
-
-        <div className="mt-5">
-          <div className="border-b">
-            <h2 className="w-fit text-[1.6rem] font-exo font-medium border-b-[2px] border-mainRed">
-              Contact Us
-            </h2>
-          </div>
-          <div className="mt-5">
-            <h2 className="text-[1.5rem] font-poppins text-dark-cl font-medium">
-              Phone Number
-            </h2>
-            <div className="mt-3">
-              <h5 className="text-[1.2rem] font-Roboto text-gray-800">
-                {websiteData.contactInfo.contactPerson}
-              </h5>
-              <p className="flex gap-2 items-center mt-1 font-poppins text-[1rem] font-normal">
-                <LiaPhoneVolumeSolid />
-                +91 {websiteData.contactInfo.mobileNo[0]}
-              </p>
-              <p className="flex gap-2 items-center mt-1 font-poppins text-[1rem] font-normal">
-                <LiaPhoneVolumeSolid />
-                +91 {websiteData.contactInfo.mobileNo[1]}
-              </p>
-
-              <h5 className="text-[1.2rem] font-Roboto text-gray-800 mt-5">
-                Office No
-              </h5>
-              <p className="flex gap-2 items-center mt-1 font-poppins text-[1rem] font-normal">
-                <LiaPhoneVolumeSolid />
-                +91 {websiteData.contactInfo.officeNo[0]}
-              </p>
-            </div>
-          </div>
-          <div className="mt-5">
-            <h2 className="text-[1.5rem] font-poppins text-dark-cl font-medium">
-              Email
-            </h2>
-            <div className="mt-3">
-              <p className="flex gap-2 items-center mt-1 font-poppins text-[1rem] font-normal">
-                <MdOutlineMailOutline />
-                {websiteData.contactInfo.email[0]}
-              </p>
-            </div>
-          </div>
-          <div className="mt-5">
-            <h2 className="text-[1.5rem] font-poppins text-dark-cl font-medium">
-              Address
-            </h2>
-            <div className="mt-3">
-              <p className="flex gap-2 items-center mt-1 font-poppins text-[1rem] font-normal">
-                {websiteData.contactInfo.address[0]}
-              </p>
-            </div>
-          </div>
-        </div>
+      </div>
+      <LinkList title="Our Products" items={products} pathname={pathname} />
+      <LinkList title="Materials" items={materials} pathname={pathname} />
+      <div className="card p-5">
+        <h2 className="text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-slate-500">Contact</h2>
+        <p className="mt-3 font-semibold text-slate-900">{c.contactPerson[0]}</p>
+        <ul className="mt-2 grid gap-2 text-[0.92rem]">
+          <li><a href={`tel:+91${c.mobileNo[0]}`} className="flex items-center gap-2 hover:text-brand"><FiPhone className="text-brand" /> +91 {c.mobileNo[0]}</a></li>
+          <li><a href={`tel:+91${c.mobileNo[1]}`} className="flex items-center gap-2 hover:text-brand"><FiPhone className="text-brand" /> +91 {c.mobileNo[1]}</a></li>
+          <li><a href="tel:+912266393892" className="flex items-center gap-2 hover:text-brand"><FiPhone className="text-brand" /> {c.landline}</a></li>
+          <li><a href={`mailto:${c.email[0]}`} className="flex items-center gap-2 hover:text-brand break-all"><FiMail className="text-brand shrink-0" /> {c.email[0]}</a></li>
+          <li className="flex items-start gap-2"><FiMapPin className="text-brand mt-1 shrink-0" /> {c.address[0]}</li>
+        </ul>
       </div>
     </div>
   );
 };
 
-export default RigthSideBox
+export default RigthSideBox;

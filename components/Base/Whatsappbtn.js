@@ -1,28 +1,16 @@
-import { websiteData } from '@/public/constantData';
-import Image from 'next/image'
-import React from 'react'
+import { FaWhatsapp } from "react-icons/fa";
+import { websiteData } from "@/public/constantData";
 
-const Whatsappbtn = () => {
-      const handleWhatsAppClick = () => {
-        let phoneNumber = "+91" + websiteData.contactInfo.mobileNo[0];
-        const formattedPhoneNumber = phoneNumber.replace(/\D/g, ""); // Remove non-numeric characters
-        const url = `https://wa.me/${formattedPhoneNumber}`;
-        window.open(url, "_blank");
-      };
-  return (
-    <div
-      className="fixed bottom-4 left-4 cursor-pointer p-1 bg-white shadow-iconShadow rounded-full z-50"
-      onClick={handleWhatsAppClick}
-    >
-      <Image
-        className="w-[50px] h-[50px]"
-        src={require("../../public/Images/Icons/whatsapp.png")}
-        alt=""
-        width={60}
-        height={70}
-      />
-    </div>
-  );
-}
+const Whatsappbtn = () => (
+  <a
+    href={`https://wa.me/91${websiteData.contactInfo.mobileNo[0]}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat on WhatsApp"
+    className="fixed bottom-5 right-5 z-50 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white text-[1.8rem] shadow-lg hover:scale-105 transition-transform"
+  >
+    <FaWhatsapp />
+  </a>
+);
 
-export default Whatsappbtn
+export default Whatsappbtn;
