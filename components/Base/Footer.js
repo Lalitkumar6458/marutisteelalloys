@@ -68,8 +68,8 @@ const Footer = () => {
           <p>© {new Date().getFullYear()} {websiteData.name}. All rights reserved.</p>
           <p>
             Designed &amp; developed by{" "}
-            <a className="text-slate-300 hover:text-white" href="https://www.linkedin.com/in/lalit-kumar-845a2123a" target="_blank" rel="noopener noreferrer">
-              Lalit Kumar
+            <a className="text-slate-300 hover:text-white" href="https://semiconinfotech.com" target="_blank" rel="noopener">
+              Semicon Infotech
             </a>
           </p>
         </div>
