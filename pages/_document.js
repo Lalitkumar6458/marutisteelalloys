@@ -32,6 +32,7 @@ export default function Document() {
   return (
     <Html lang="en-IN">
       <Head>
+        <meta name="google-site-verification" content="l2dqagnyl7mYUoZZB5vMCaUhM78GeegUXAZGaI2Jdsg" />
         <link rel="icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" href="/Images/logo.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
